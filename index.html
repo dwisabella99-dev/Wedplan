@@ -1,0 +1,4034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BEGINNING OF US — Wedding Planner</title>
+
+<style>
+:root{
+ --primary:#a87982;
+ --primary-dark:#805761;
+ --secondary:#ead9d9;
+ --background:#faf7f6;
+ --surface:#ffffff;
+ --surface2:#f5eeee;
+ --text:#493c3e;
+ --muted:#968589;
+ --border:#eadfe0;
+ --success:#72947d;
+ --warning:#c49b60;
+ --danger:#bd7474;
+ --shadow:0 4px 18px rgba(90,55,65,.07);
+ --radius:13px;
+}
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--background);
+ color:var(--text);
+ font-size:14px;
+}
+
+button,input,select,textarea{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+}
+
+.app{
+ display:flex;
+ min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ width:255px;
+ background:#fff;
+ border-right:1px solid var(--border);
+ position:fixed;
+ top:0;
+ bottom:0;
+ left:0;
+ overflow-y:auto;
+ z-index:100;
+ transition:.25s;
+}
+
+.brand{
+ padding:27px 18px 22px;
+ text-align:center;
+ border-bottom:1px solid var(--border);
+}
+
+.brand h1{
+ font-family:Georgia,serif;
+ font-size:21px;
+ letter-spacing:2px;
+ color:var(--primary-dark);
+ margin:0;
+ line-height:1.5;
+}
+
+.brand p{
+ font-family:Georgia,serif;
+ font-style:italic;
+ font-size:11px;
+ color:var(--muted);
+ margin:5px 0 0;
+}
+
+.nav{
+ padding:12px 10px 35px;
+}
+
+.nav-group{
+ margin-bottom:9px;
+}
+
+.nav-heading{
+ padding:12px 11px 7px;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.2px;
+ color:var(--primary);
+}
+
+.nav-item{
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ border:0;
+ background:transparent;
+ color:#78696c;
+ padding:10px 12px;
+ border-radius:9px;
+ text-align:left;
+ font-size:12px;
+ margin:2px 0;
+ transition:.2s;
+}
+
+.nav-item:hover{
+ background:var(--surface2);
+ color:var(--primary-dark);
+}
+
+.nav-item.active{
+ background:#f0e2e3;
+ color:var(--primary-dark);
+ font-weight:bold;
+}
+
+.nav-icon{
+ width:19px;
+ text-align:center;
+ font-size:15px;
+}
+
+/* MAIN */
+
+.main{
+ margin-left:255px;
+ width:calc(100% - 255px);
+ min-width:0;
+}
+
+.topbar{
+ height:65px;
+ padding:0 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#fff;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:50;
+}
+
+.topbar-left{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.topbar-title{
+ font-family:Georgia,serif;
+ font-size:17px;
+ color:var(--primary-dark);
+}
+
+.topbar-right{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.save-indicator{
+ font-size:11px;
+ color:var(--success);
+}
+
+.menu-toggle{
+ display:none;
+ border:0;
+ background:none;
+ font-size:23px;
+ color:var(--primary-dark);
+}
+
+.content{
+ padding:25px;
+ max-width:1600px;
+ margin:auto;
+}
+
+.page-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:15px;
+ margin-bottom:23px;
+ flex-wrap:wrap;
+}
+
+.page-title{
+ font-family:Georgia,serif;
+ font-size:25px;
+ color:var(--primary-dark);
+ margin:0 0 7px;
+}
+
+.page-description{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.6;
+}
+
+/* CARD */
+
+.card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:var(--radius);
+ padding:19px;
+ box-shadow:var(--shadow);
+ margin-bottom:18px;
+}
+
+.card-title{
+ font-family:Georgia,serif;
+ font-size:16px;
+ color:var(--primary-dark);
+ margin:0 0 15px;
+}
+
+.card-subtitle{
+ font-size:12px;
+ color:var(--muted);
+ margin-top:-9px;
+ margin-bottom:15px;
+}
+
+/* GRID */
+
+.grid{
+ display:grid;
+ gap:15px;
+}
+
+.grid-2{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid-3{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.grid-4{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+/* STAT */
+
+.stat-card{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+ box-shadow:var(--shadow);
+}
+
+.stat-label{
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:9px;
+}
+
+.stat-value{
+ font-family:Georgia,serif;
+ color:var(--primary-dark);
+ font-size:23px;
+ font-weight:bold;
+}
+
+.stat-note{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:7px;
+}
+
+/* BUTTON */
+
+.btn{
+ border:0;
+ padding:10px 15px;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:bold;
+ transition:.2s;
+}
+
+.btn-primary{
+ background:var(--primary);
+ color:white;
+}
+
+.btn-primary:hover{
+ background:var(--primary-dark);
+}
+
+.btn-secondary{
+ background:var(--surface2);
+ color:var(--primary-dark);
+}
+
+.btn-success{
+ background:#e5f0e8;
+ color:#53755d;
+}
+
+.btn-danger{
+ background:#f8e8e8;
+ color:#a35f5f;
+}
+
+.btn-warning{
+ background:#f7f0df;
+ color:#987840;
+}
+
+.btn-small{
+ padding:7px 10px;
+ font-size:10px;
+}
+
+.action-row{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+
+/* FORM */
+
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+
+.form-group{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ min-width:0;
+}
+
+.form-group.full{
+ grid-column:1/-1;
+}
+
+.form-group label{
+ font-size:11px;
+ font-weight:bold;
+ color:#78696c;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+ width:100%;
+ padding:10px 11px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:#fff;
+ color:var(--text);
+ outline:none;
+ font-size:12px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 2px rgba(168,121,130,.1);
+}
+
+.form-group textarea{
+ min-height:85px;
+ resize:vertical;
+}
+
+.form-group input[type="checkbox"]{
+ width:auto;
+}
+
+.checkbox-line{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ font-size:12px;
+}
+
+/* TABLE */
+
+.table-wrap{
+ overflow-x:auto;
+ width:100%;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:650px;
+}
+
+th{
+ background:#f7eeee;
+ color:var(--primary-dark);
+ font-size:11px;
+ text-align:left;
+ padding:12px 10px;
+ white-space:nowrap;
+}
+
+td{
+ padding:11px 10px;
+ border-bottom:1px solid #f0e8e8;
+ font-size:11px;
+ vertical-align:middle;
+}
+
+tr:hover td{
+ background:#fdfafa;
+}
+
+.empty-state{
+ text-align:center;
+ padding:35px 15px;
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* BADGE */
+
+.badge{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:10px;
+ background:#f0e6e7;
+ color:var(--primary-dark);
+}
+
+.badge-green{
+ background:#e7f0e9;
+ color:#56775e;
+}
+
+.badge-yellow{
+ background:#f7f0df;
+ color:#94773c;
+}
+
+.badge-red{
+ background:#f7e6e6;
+ color:#a45e5e;
+}
+
+/* PROGRESS */
+
+.progress{
+ height:8px;
+ background:#f0e7e8;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress-bar{
+ height:100%;
+ background:var(--primary);
+ border-radius:20px;
+ transition:.3s;
+}
+
+/* FILTER */
+
+.filter-row{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:15px;
+}
+
+.filter-row input,
+.filter-row select{
+ padding:9px 11px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:white;
+ font-size:11px;
+}
+
+/* MODAL */
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:rgba(50,35,38,.48);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ z-index:500;
+}
+
+.modal.show{
+ display:flex;
+}
+
+.modal-box{
+ background:white;
+ width:100%;
+ max-width:750px;
+ max-height:90vh;
+ overflow-y:auto;
+ border-radius:15px;
+ padding:22px;
+ box-shadow:0 15px 50px rgba(0,0,0,.15);
+}
+
+.modal-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+ gap:10px;
+}
+
+.modal-header h3{
+ font-family:Georgia,serif;
+ font-size:19px;
+ color:var(--primary-dark);
+ margin:0;
+}
+
+.modal-close{
+ border:0;
+ background:none;
+ font-size:23px;
+ color:var(--muted);
+}
+
+.modal-footer{
+ display:flex;
+ justify-content:flex-end;
+ gap:8px;
+ margin-top:20px;
+ padding-top:15px;
+ border-top:1px solid var(--border);
+}
+
+/* SECTION */
+
+.section-divider{
+ border:0;
+ border-top:1px solid var(--border);
+ margin:20px 0;
+}
+
+.subsection-title{
+ font-size:13px;
+ color:var(--primary-dark);
+ font-weight:bold;
+ margin:15px 0 12px;
+}
+
+/* DASHBOARD */
+
+.welcome-card{
+ background:linear-gradient(120deg,#f3e5e5,#fbf6f4);
+ border-radius:15px;
+ padding:25px;
+ margin-bottom:20px;
+}
+
+.welcome-card h2{
+ font-family:Georgia,serif;
+ color:var(--primary-dark);
+ font-size:25px;
+ margin:0 0 8px;
+}
+
+.welcome-card p{
+ color:#8c7278;
+ font-size:12px;
+ line-height:1.7;
+ margin:0;
+}
+
+.countdown{
+ font-family:Georgia,serif;
+ font-size:28px;
+ color:var(--primary-dark);
+ margin-top:12px;
+}
+
+/* SPECIAL */
+
+.vendor-component{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:10px;
+ margin-bottom:13px;
+ background:#fffdfd;
+}
+
+.alternative-card{
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:15px;
+ margin-bottom:15px;
+ background:var(--surface);
+}
+
+.alternative-card h4{
+ color:var(--primary-dark);
+ margin:0 0 12px;
+}
+
+.alternative-card select{
+ width:100%;
+ padding:9px 11px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:var(--surface);
+ color:var(--text);
+ font-size:12px;
+ outline:none;
+ margin-top:4px;
+}
+
+.alternative-card select:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 2px rgba(168,121,130,.12);
+}
+
+.image-preview{
+ max-width:120px;
+ max-height:120px;
+ object-fit:cover;
+ border-radius:8px;
+ margin-top:8px;
+}
+
+.hidden{
+ display:none!important;
+}
+
+.text-muted{
+ color:var(--muted);
+}
+
+.text-right{
+ text-align:right;
+}
+
+.mt-15{
+ margin-top:15px;
+}
+
+.mb-15{
+ margin-bottom:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+ .grid-4{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .grid-3{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
+@media(max-width:760px){
+ .sidebar{
+  transform:translateX(-100%);
+ }
+ .sidebar.open{
+  transform:translateX(0);
+  box-shadow:5px 0 25px rgba(0,0,0,.1);
+ }
+ .main{
+  margin-left:0;
+  width:100%;
+ }
+ .menu-toggle{
+  display:block;
+ }
+ .content{
+  padding:16px;
+ }
+ .topbar{
+  padding:0 15px;
+ }
+ .grid-2,
+ .grid-3,
+ .grid-4{
+  grid-template-columns:1fr;
+ }
+ .form-grid{
+  grid-template-columns:1fr;
+ }
+ .form-group.full{
+  grid-column:auto;
+ }
+ .page-title{
+  font-size:22px;
+ }
+ .modal-box{
+  padding:17px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+<h1>THE BEGINNING<br>OF US</h1>
+<p>Every Detail, Every Moment, Our Beginning.</p>
+</div>
+
+<nav class="nav">
+
+<div class="nav-group">
+<div class="nav-heading">DASHBOARD & INFORMASI</div>
+
+<button class="nav-item active" data-page="dashboard">
+<span class="nav-icon">⌂</span> Dashboard
+</button>
+
+<button class="nav-item" data-page="detail">
+<span class="nav-icon">♡</span> Detail Pernikahan
+</button>
+
+<button class="nav-item" data-page="timeline">
+<span class="nav-icon">◷</span> Timeline Pernikahan
+</button>
+
+<button class="nav-item" data-page="kalender">
+<span class="nav-icon">▦</span> Kalender & Agenda
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">PERSIAPAN PERNIKAHAN</div>
+
+<button class="nav-item" data-page="pranikah">
+<span class="nav-icon">♡</span> Persiapan Pranikah
+</button>
+
+<button class="nav-item" data-page="checklist">
+<span class="nav-icon">☑</span> Checklist Persiapan
+</button>
+
+<button class="nav-item" data-page="dokumen">
+<span class="nav-icon">▤</span> Dokumen & Administrasi
+</button>
+
+<button class="nav-item" data-page="keluarga">
+<span class="nav-icon">♧</span> Persiapan Keluarga
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">ACARA & TAMU</div>
+
+<button class="nav-item" data-page="acara">
+<span class="nav-icon">✧</span> Manajemen Acara
+</button>
+
+<button class="nav-item" data-page="tamu">
+<span class="nav-icon">♙</span> Daftar Tamu Undangan
+</button>
+
+<button class="nav-item" data-page="undangan">
+<span class="nav-icon">✉</span> Undangan
+</button>
+
+<button class="nav-item" data-page="souvenir">
+<span class="nav-icon">♢</span> Souvenir & Hadiah Tamu
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">MANAJEMEN VENDOR</div>
+
+<button class="nav-item" data-page="vendor">
+<span class="nav-icon">◇</span> Database Vendor
+</button>
+
+<button class="nav-item" data-page="panduan">
+<span class="nav-icon">☷</span> Panduan Detail Vendor
+</button>
+
+<button class="nav-item" data-page="bandingvendor">
+<span class="nav-icon">⇄</span> Perbandingan Vendor
+</button>
+
+<button class="nav-item" data-page="pilihanvendor">
+<span class="nav-icon">♥</span> Pilihan Vendor
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">SESERAHAN</div>
+
+<button class="nav-item" data-page="databasebarang">
+<span class="nav-icon">◇</span> Database Seserahan
+</button>
+
+<button class="nav-item" data-page="bandingbarang">
+<span class="nav-icon">⇄</span> Perbandingan Seserahan
+</button>
+
+<button class="nav-item" data-page="pilihanbarang">
+<span class="nav-icon">♥</span> Pilihan Seserahan
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">KEUANGAN</div>
+
+<button class="nav-item" data-page="anggaran">
+<span class="nav-icon">◈</span> Anggaran & Keuangan
+</button>
+
+<button class="nav-item" data-page="pembayaran">
+<span class="nav-icon">▣</span> Pembayaran & Tagihan
+</button>
+
+<button class="nav-item" data-page="dana">
+<span class="nav-icon">＋</span> Dana & Kontribusi
+</button>
+
+<button class="nav-item" data-page="laporan">
+<span class="nav-icon">▥</span> Laporan Keuangan
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">KEBUTUHAN & KONSUMSI</div>
+
+<button class="nav-item" data-page="kebutuhan">
+<span class="nav-icon">◇</span> Kebutuhan Pernikahan
+</button>
+
+<button class="nav-item" data-page="menu">
+<span class="nav-icon">♨</span> Database Menu
+</button>
+
+<button class="nav-item" data-page="menuacara">
+<span class="nav-icon">♨</span> Menu Per Acara
+</button>
+
+<button class="nav-item" data-page="nasiberkat">
+<span class="nav-icon">♧</span> Nasi Berkat
+</button>
+
+<button class="nav-item" data-page="belanja">
+<span class="nav-icon">▤</span> Daftar Belanja Bahan
+</button>
+
+<button class="nav-item" data-page="resep">
+<span class="nav-icon">♨</span> Resep & Bahan Makanan
+</button>
+
+<button class="nav-item" data-page="perlengkapan">
+<span class="nav-icon">▣</span> Perlengkapan Acara
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">KONSEP & INSPIRASI</div>
+
+<button class="nav-item" data-page="moodboard">
+<span class="nav-icon">♡</span> Moodboard
+</button>
+
+<button class="nav-item" data-page="layout">
+<span class="nav-icon">▧</span> Desain & Layout
+</button>
+
+<button class="nav-item" data-page="playlist">
+<span class="nav-icon">♫</span> Playlist & Musik
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">PELAKSANAAN HARI H</div>
+
+<button class="nav-item" data-page="rundown">
+<span class="nav-icon">◷</span> Rundown Acara
+</button>
+
+<button class="nav-item" data-page="panitia">
+<span class="nav-icon">♙</span> Panitia & PIC
+</button>
+
+<button class="nav-item" data-page="koordinasi">
+<span class="nav-icon">⇄</span> Koordinasi Hari H
+</button>
+
+<button class="nav-item" data-page="checklisthari">
+<span class="nav-icon">☑</span> Checklist Hari H
+</button>
+
+<button class="nav-item" data-page="cadangan">
+<span class="nav-icon">⚑</span> Rencana Cadangan
+</button>
+
+<button class="nav-item" data-page="dokumentasi">
+<span class="nav-icon">▧</span> Dokumentasi Acara
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">SETELAH PERNIKAHAN</div>
+
+<button class="nav-item" data-page="honeymoon">
+<span class="nav-icon">✈</span> Honeymoon
+</button>
+
+<button class="nav-item" data-page="evaluasi">
+<span class="nav-icon">☑</span> Evaluasi & Penyelesaian
+</button>
+
+<button class="nav-item" data-page="arsip">
+<span class="nav-icon">▤</span> Arsip Pernikahan
+</button>
+</div>
+
+<div class="nav-group">
+<div class="nav-heading">CATATAN & PENGATURAN</div>
+
+<button class="nav-item" data-page="catatan">
+<span class="nav-icon">✎</span> Catatan & Diskusi
+</button>
+
+<button class="nav-item" data-page="kontak">
+<span class="nav-icon">♧</span> Daftar Kontak Penting
+</button>
+
+<button class="nav-item" data-page="pengaturan">
+<span class="nav-icon">⚙</span> Pengaturan
+</button>
+
+<button class="nav-item" data-page="backup">
+<span class="nav-icon">▣</span> Backup & Pemulihan Data
+</button>
+</div>
+
+</nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+
+<div class="topbar-left">
+<button class="menu-toggle" id="menuToggle">☰</button>
+<div class="topbar-title" id="topbarTitle">
+THE BEGINNING OF US
+</div>
+</div>
+
+<div class="topbar-right">
+<span class="save-indicator" id="saveIndicator">
+● Data tersimpan
+</span>
+</div>
+
+</header>
+
+<div class="content" id="mainContent">
+
+<div class="welcome-card">
+<h2>Every Detail, Every Moment, Our Beginning.</h2>
+<p>
+Satu tempat untuk merencanakan setiap detail perjalanan
+menuju hari istimewa kita.
+</p>
+</div>
+
+</div>
+
+</main>
+</div>
+
+<!-- MODAL GLOBAL -->
+
+<div class="modal" id="globalModal">
+<div class="modal-box">
+
+<div class="modal-header">
+<h3 id="modalTitle">Formulir</h3>
+<button class="modal-close" onclick="closeModal()">×</button>
+</div>
+
+<div id="modalBody"></div>
+
+<div class="modal-footer" id="modalFooter"></div>
+
+</div>
+</div>
+
+<script>
+
+/* =====================================================
+ BAGIAN 2 — DATABASE & SISTEM UTAMA
+===================================================== */
+
+const DB_KEY="THE_BEGINNING_OF_US_DATABASE_V1";
+
+const DEFAULT_DB={
+ version:1,
+ detail:{},
+ acara:[
+  {id:"akad",nama:"Akad Nikah",aktif:true},
+  {id:"resepsi",nama:"Resepsi",aktif:true}
+ ],
+ vendor:[],
+ perbandinganVendor:[],
+ pilihanVendor:[],
+ panduan:{},
+ tamu:[],
+ undangan:[],
+ souvenir:[],
+ barang:[],
+ perbandinganBarang:[],
+ pilihanBarang:[],
+ anggaran:[],
+ pembayaran:[],
+ dana:[],
+ kebutuhan:[],
+ menu:[],
+ menuacara:[],
+ nasiberkat:[],
+ belanja:[],
+ resep:[],
+ perlengkapan:[],
+ timeline:[],
+ agenda:[],
+ pranikah:[],
+ checklist:[],
+ dokumen:[],
+ keluarga:[],
+ rundown:[],
+ panitia:[],
+ koordinasi:[],
+ checklisthari:[],
+ cadangan:[],
+ dokumentasi:[],
+ moodboard:[],
+ layout:[],
+ playlist:[],
+ honeymoon:[],
+ evaluasi:[],
+ arsip:[],
+ catatan:[],
+ kontak:[],
+ pengaturan:{
+  kategoriVendor:[
+   "MUA","Dekorasi","Fotografi","Videografi",
+   "MC","Entertainment","Busana Pengantin",
+   "Catering","Venue","Undangan","Souvenir",
+   "Wedding Organizer","Lainnya"
+  ],
+  kategoriSeserahan:[
+   {nama:"Perlengkapan Ibadah",sub:["Mukena","Sajadah","Al-Qur'an"]},
+   {nama:"Perhiasan",sub:["Cincin","Kalung","Gelang"]},
+   {nama:"Perawatan",sub:["Skincare","Bodycare","Makeup"]},
+   {nama:"Pakaian",sub:["Pakaian","Tas","Sepatu"]},
+   {nama:"Lainnya",sub:["Lainnya"]}
+  ],
+  kategoriAnggaran:[
+   "Vendor","Seserahan","Catering","Souvenir",
+   "Kebutuhan Pernikahan","Perlengkapan",
+   "Dokumen","Honeymoon","Lainnya"
+  ],
+  kategoriCatering:["Buffet","Stall","Snack","Minuman","Lainnya"],
+  kategoriPlaylist:[
+   "Kedatangan Tamu","Pembukaan","Akad","Resepsi",
+   "Momen Pasangan","Hiburan","Penutupan"
+  ],
+  kategoriMoodboard:[
+   "Tema Pernikahan","Dekorasi","Pelaminan","Busana",
+   "Makeup","Hairstyle","Undangan","Souvenir",
+   "Seserahan","Foto dan Video","Honeymoon"
+  ],
+  kategoriChecklist:["Umum","Akad","Resepsi","Administrasi","Lainnya"]
+ }
+};
+
+function clone(obj){
+ return JSON.parse(JSON.stringify(obj));
+}
+
+function loadDatabase(){
+ try{
+  const saved=localStorage.getItem(DB_KEY);
+  if(!saved)return clone(DEFAULT_DB);
+
+  const parsed=JSON.parse(saved);
+
+  const merged={
+   ...clone(DEFAULT_DB),
+   ...parsed
+  };
+
+  Object.keys(DEFAULT_DB).forEach(k=>{
+   if(Array.isArray(DEFAULT_DB[k]) && !Array.isArray(merged[k])){
+    merged[k]=[];
+   }
+  });
+
+  merged.pengaturan={
+   ...clone(DEFAULT_DB.pengaturan),
+   ...(parsed.pengaturan||{})
+  };
+
+  return merged;
+
+ }catch(e){
+  console.error("Database gagal dibaca",e);
+  return clone(DEFAULT_DB);
+ }
+}
+
+let DB=loadDatabase();
+
+let currentPage="dashboard";
+let editingId=null;
+let currentModule=null;
+let currentSearch="";
+
+function saveDB(){
+ try{
+  localStorage.setItem(DB_KEY,JSON.stringify(DB));
+
+  const indicator=document.getElementById("saveIndicator");
+  if(indicator){
+   indicator.textContent="● Data tersimpan";
+   indicator.style.color="var(--success)";
+  }
+
+ }catch(e){
+  alert("Penyimpanan gagal. Kemungkinan ruang penyimpanan browser penuh.");
+  console.error(e);
+ }
+}
+
+function uid(){
+ return "ID_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+}
+
+function rupiah(value){
+ return "Rp "+(Number(value)||0).toLocaleString("id-ID");
+}
+
+function number(value){
+ return Number(value)||0;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function formatDate(value){
+ if(!value)return "-";
+ const d=new Date(value+"T00:00:00");
+ if(isNaN(d))return value;
+ return d.toLocaleDateString("id-ID",{
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+ });
+}
+
+function allEvents(){
+ return DB.acara.filter(x=>x.aktif!==false);
+}
+
+function eventOptions(selected=""){
+ return allEvents().map(x=>
+  `<option value="${escapeHTML(x.id)}"
+  ${x.id===selected?"selected":""}>
+  ${escapeHTML(x.nama)}
+  </option>`
+ ).join("");
+}
+
+function vendorCategories(){
+ return DB.pengaturan.kategoriVendor||[];
+}
+
+function getVendor(id){
+ return DB.vendor.find(x=>x.id===id);
+}
+
+function getGuestCount(){
+ return DB.tamu.reduce((s,x)=>s+number(x.jumlahOrang),0);
+}
+
+function getInvitationCount(type){
+ return DB.tamu.filter(x=>
+  type==="cetak"
+   ?["Cetak","Keduanya"].includes(x.metode)
+   :["Online","Keduanya"].includes(x.metode)
+ ).length;
+}
+
+/* =====================================================
+ NAVIGASI
+===================================================== */
+
+const PAGE_NAMES={
+ dashboard:"Dashboard",
+ detail:"Detail Pernikahan",
+ timeline:"Timeline Pernikahan",
+ kalender:"Kalender & Agenda",
+ pranikah:"Persiapan Pranikah",
+ checklist:"Checklist Persiapan Pernikahan",
+ dokumen:"Dokumen & Administrasi",
+ keluarga:"Persiapan Keluarga",
+ acara:"Manajemen Acara",
+ tamu:"Daftar Tamu Undangan",
+ undangan:"Undangan",
+ souvenir:"Souvenir & Hadiah Tamu",
+ vendor:"Database Vendor",
+ panduan:"Panduan Detail Vendor",
+ bandingvendor:"Perbandingan Vendor",
+ pilihanvendor:"Pilihan Vendor",
+ databasebarang:"Database Seserahan",
+ bandingbarang:"Perbandingan Seserahan",
+ pilihanbarang:"Pilihan Seserahan",
+ anggaran:"Anggaran & Keuangan",
+ pembayaran:"Pembayaran & Tagihan",
+ dana:"Dana & Kontribusi",
+ laporan:"Laporan Keuangan",
+ kebutuhan:"Kebutuhan Pernikahan",
+ menu:"Database Menu",
+ menuacara:"Menu Per Acara",
+ nasiberkat:"Nasi Berkat",
+ belanja:"Daftar Belanja Bahan",
+ resep:"Resep & Bahan Makanan",
+ perlengkapan:"Perlengkapan Acara",
+ moodboard:"Moodboard",
+ layout:"Desain & Layout",
+ playlist:"Playlist & Musik",
+ rundown:"Rundown Acara",
+ panitia:"Panitia & PIC",
+ koordinasi:"Koordinasi Hari H",
+ checklisthari:"Checklist Hari H",
+ cadangan:"Rencana Cadangan",
+ dokumentasi:"Dokumentasi Acara",
+ honeymoon:"Honeymoon",
+ evaluasi:"Evaluasi & Penyelesaian",
+ arsip:"Arsip Pernikahan",
+ catatan:"Catatan & Diskusi",
+ kontak:"Daftar Kontak Penting",
+ pengaturan:"Pengaturan",
+ backup:"Backup & Pemulihan Data"
+};
+
+function navigate(page){
+ if(!PAGE_NAMES[page])return;
+
+ currentPage=page;
+ currentSearch="";
+
+ document.querySelectorAll(".nav-item").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===page);
+ });
+
+ document.getElementById("topbarTitle").textContent=PAGE_NAMES[page];
+
+ document.getElementById("sidebar").classList.remove("open");
+
+ renderPage();
+
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".nav-item").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  navigate(btn.dataset.page);
+ });
+});
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+});
+
+/* =====================================================
+ MODAL
+===================================================== */
+
+function openModal(title,body,footer){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalBody").innerHTML=body;
+ document.getElementById("modalFooter").innerHTML=footer||"";
+ document.getElementById("globalModal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("globalModal").classList.remove("show");
+}
+
+document.getElementById("globalModal").addEventListener("click",e=>{
+ if(e.target.id==="globalModal")closeModal();
+});
+
+function confirmDelete(callback){
+ openModal(
+  "Konfirmasi Hapus",
+  "<p>Apakah kamu yakin ingin menghapus data ini?</p>",
+  `
+   <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+   <button class="btn btn-danger" id="confirmDeleteBtn">Hapus</button>
+  `
+ );
+
+ document.getElementById("confirmDeleteBtn").onclick=()=>{
+  closeModal();
+  if(typeof callback==="function")callback();
+ };
+}
+
+/* =====================================================
+ FORM BUILDER
+===================================================== */
+
+function field(name,label,type="text",value="",options=[],full=false){
+ let html="";
+
+ if(type==="textarea"){
+  html=`
+   <textarea name="${name}">${escapeHTML(value)}</textarea>
+  `;
+ }else if(type==="select"){
+  html=`
+   <select name="${name}">
+    <option value="">Pilih ${label}</option>
+    ${options.map(o=>{
+     let v=typeof o==="object"?o.value:o;
+     let t=typeof o==="object"?o.label:o;
+     return `<option value="${escapeHTML(v)}"
+      ${String(v)===String(value)?"selected":""}>
+      ${escapeHTML(t)}</option>`;
+    }).join("")}
+   </select>
+  `;
+ }else if(type==="checkbox"){
+  html=`
+   <label class="checkbox-line">
+    <input type="checkbox" name="${name}" ${value?"checked":""}>
+    ${label}
+   </label>
+  `;
+ }else{
+  html=`
+   <input type="${type}" name="${name}"
+   value="${escapeHTML(value)}">
+  `;
+ }
+
+ return `
+ <div class="form-group ${full?"full":""}">
+ ${type==="checkbox"?"":`<label>${label}</label>`}
+ ${html}
+ </div>`;
+}
+
+function formHTML(fields,data={}){
+ return `
+ <form id="dataForm">
+ <div class="form-grid">
+ ${fields.map(f=>field(
+  f.name,
+  f.label,
+  f.type||"text",
+  data[f.name]??f.value??"",
+  f.options||[],
+  f.full||false
+ )).join("")}
+ </div>
+ </form>`;
+}
+
+function getFormData(){
+ const form=document.getElementById("dataForm");
+ if(!form)return null;
+
+ const result={};
+
+ new FormData(form).forEach((v,k)=>{
+  result[k]=v;
+ });
+
+ form.querySelectorAll('input[type="checkbox"]').forEach(x=>{
+  result[x.name]=x.checked;
+ });
+
+ return result;
+}
+
+function pageHeader(title,desc,button=""){
+ return `
+ <div class="page-header">
+  <div>
+   <h2 class="page-title">${title}</h2>
+   <div class="page-description">${desc}</div>
+  </div>
+  ${button}
+ </div>`;
+}
+
+function card(title,content){
+ return `
+ <div class="card">
+  <h3 class="card-title">${title}</h3>
+  ${content}
+ </div>`;
+}
+
+function stat(label,value,note=""){
+ return `
+ <div class="stat-card">
+  <div class="stat-label">${label}</div>
+  <div class="stat-value">${value}</div>
+  <div class="stat-note">${note}</div>
+ </div>`;
+}
+
+function tableHTML(headers,rows){
+ if(!rows.length){
+  return `<div class="empty-state">Belum ada data.</div>`;
+ }
+
+ return `
+ <div class="table-wrap">
+ <table>
+ <thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
+ <tbody>${rows.join("")}</tbody>
+ </table>
+ </div>`;
+}
+
+/* =====================================================
+ GENERIC CRUD
+===================================================== */
+
+function addRecord(module,data){
+ if(!Array.isArray(DB[module]))return;
+
+ const record={
+  id:uid(),
+  createdAt:new Date().toISOString(),
+  ...data
+ };
+
+ DB[module].push(record);
+ saveDB();
+ return record;
+}
+
+function updateRecord(module,id,data){
+ const index=DB[module].findIndex(x=>x.id===id);
+ if(index<0)return;
+
+ DB[module][index]={
+  ...DB[module][index],
+  ...data,
+  updatedAt:new Date().toISOString()
+ };
+
+ saveDB();
+}
+
+function deleteRecord(module,id){
+ confirmDelete(()=>{
+  DB[module]=DB[module].filter(x=>x.id!==id);
+  saveDB();
+  renderPage();
+ });
+}
+
+function recordActions(module,id){
+ return `
+ <div class="action-row">
+ <button class="btn btn-secondary btn-small"
+ onclick="editRecord('${module}','${id}')">Edit</button>
+ <button class="btn btn-danger btn-small"
+ onclick="deleteRecord('${module}','${id}')">Hapus</button>
+ </div>`;
+}
+
+function editRecord(module,id){
+ const item=DB[module].find(x=>x.id===id);
+ if(!item)return;
+ showGenericForm(module,item);
+}
+
+function showGenericForm(module,data=null){
+ const configs=MODULE_CONFIG[module];
+ if(!configs)return;
+
+ const isEdit=!!data;
+
+ openModal(
+  (isEdit?"Edit ":"Tambah ")+configs.title,
+  formHTML(configs.fields,data||{}),
+  `
+  <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+  <button class="btn btn-primary" onclick="
+   saveGenericForm('${module}','${data?.id||""}')
+  ">Simpan</button>
+  `
+ );
+}
+
+function saveGenericForm(module,id){
+ const data=getFormData();
+ if(!data)return;
+
+ if(id){
+  updateRecord(module,id,data);
+ }else{
+  addRecord(module,data);
+ }
+
+ closeModal();
+ renderPage();
+}
+
+/* =====================================================
+ KONFIGURASI MODUL UMUM
+===================================================== */
+
+const MODULE_CONFIG={
+
+ timeline:{
+  title:"Aktivitas Timeline",
+  fields:[
+   {name:"nama",label:"Nama Aktivitas"},
+   {name:"kategori",label:"Kategori"},
+   {name:"deadline",label:"Deadline",type:"date"},
+   {name:"pic",label:"Penanggung Jawab"},
+   {name:"status",label:"Status",type:"select",
+    options:["Belum Dimulai","Proses","Selesai"]},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ kalender:{
+  title:"Agenda",
+  fields:[
+   {name:"nama",label:"Nama Agenda"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"waktu",label:"Waktu"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"kategori",label:"Kategori"},
+   {name:"pic",label:"Penanggung Jawab"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ pranikah:{
+  title:"Materi Pranikah",
+  fields:[
+   {name:"nama",label:"Materi"},
+   {name:"status",label:"Status",type:"select",
+    options:["Belum Dibahas","Sedang Dibahas","Selesai"]},
+   {name:"catatan",label:"Catatan Diskusi",type:"textarea",full:true}
+  ]
+ },
+
+ checklist:{
+  title:"Checklist Persiapan",
+  fields:[
+   {name:"nama",label:"Nama Tugas"},
+   {name:"kategori",label:"Kategori",type:"select",
+    options:["Umum","Akad","Resepsi","Administrasi","Lainnya"]},
+   {name:"deadline",label:"Deadline",type:"date"},
+   {name:"pic",label:"PIC"},
+   {name:"prioritas",label:"Prioritas",type:"select",
+    options:["Rendah","Sedang","Tinggi"]},
+   {name:"status",label:"Status",type:"select",
+    options:["Belum Dimulai","Proses","Selesai"]},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ dokumen:{
+  title:"Dokumen",
+  fields:[
+   {name:"nama",label:"Nama Dokumen"},
+   {name:"pemilik",label:"Pemilik"},
+   {name:"status",label:"Status",type:"select",
+    options:["Belum Ada","Dalam Proses","Sudah Ada"]},
+   {name:"deadline",label:"Deadline",type:"date"},
+   {name:"lokasi",label:"Lokasi atau Link"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ keluarga:{
+  title:"Persiapan Keluarga",
+  fields:[
+   {name:"nama",label:"Topik / Kebutuhan"},
+   {name:"jenis",label:"Jenis"},
+   {name:"pic",label:"Penanggung Jawab"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"hasil",label:"Hasil Pembahasan",type:"textarea",full:true},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ souvenir:{
+  title:"Souvenir & Hadiah",
+  fields:[
+   {name:"nama",label:"Nama Souvenir"},
+   {name:"jenis",label:"Jenis"},
+   {name:"harga",label:"Harga Satuan",type:"number"},
+   {name:"jumlah",label:"Jumlah Kebutuhan",type:"number"},
+   {name:"dibeli",label:"Jumlah Sudah Dibeli",type:"number"},
+   {name:"vendor",label:"Vendor"},
+   {name:"link",label:"Link Pembelian"},
+   {name:"status",label:"Status"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ anggaran:{
+  title:"Pengeluaran Anggaran",
+  fields:[
+   {name:"nama",label:"Nama Kebutuhan"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:()=>DB.pengaturan.kategoriAnggaran||[]},
+   {name:"acara",label:"Acara",type:"select",
+    options:()=>allEvents().map(x=>({value:x.id,label:x.nama}))},
+   {name:"jumlah",label:"Jumlah",type:"number"},
+   {name:"hargaSatuan",label:"Harga Satuan",type:"number"},
+   {name:"estimate",label:"Estimasi Biaya",type:"number"},
+   {name:"actual",label:"Realisasi Biaya",type:"number"},
+   {name:"pic",label:"Penanggung Jawab",
+    type:"select",options:["CPP","CPW","Keluarga CPP","Keluarga CPW","Bersama"]},
+   {name:"sumberDana",label:"Sumber Dana",
+    type:"select",options:["Dana bersama","CPP","CPW","Keluarga CPP","Keluarga CPW","Lainnya"]},
+   {name:"status",label:"Status",
+    type:"select",options:["Belum Dibayar","DP","Cicilan","Lunas"]},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ pembayaran:{
+  title:"Pembayaran & Tagihan",
+  fields:[
+   {name:"nama",label:"Nama Tagihan"},
+   {name:"vendor",label:"Vendor / Penerima"},
+   {name:"total",label:"Total Tagihan",type:"number"},
+   {name:"dp",label:"DP",type:"number"},
+   {name:"cicilan",label:"Cicilan",type:"number"},
+   {name:"pelunasan",label:"Pelunasan",type:"number"},
+   {name:"tanggal",label:"Tanggal Pembayaran",type:"date"},
+   {name:"tempo",label:"Jatuh Tempo",type:"date"},
+   {name:"status",label:"Status",
+    type:"select",options:["Belum Dibayar","DP","Cicilan","Lunas"]},
+   {name:"bukti",label:"Link Bukti Pembayaran"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ dana:{
+  title:"Dana & Kontribusi",
+  fields:[
+   {name:"nama",label:"Nama Pemberi Dana"},
+   {name:"pihak",label:"Hubungan / Pihak"},
+   {name:"jumlah",label:"Jumlah Dana",type:"number"},
+   {name:"tanggal",label:"Tanggal Diterima",type:"date"},
+   {name:"penggunaan",label:"Penggunaan Dana"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ kebutuhan:{
+  title:"Kebutuhan Pernikahan",
+  fields:[
+   {name:"nama",label:"Nama Kebutuhan"},
+   {name:"kategori",label:"Kategori"},
+   {name:"jumlah",label:"Jumlah",type:"number"},
+   {name:"harga",label:"Harga",type:"number"},
+   {name:"vendor",label:"Vendor / Toko"},
+   {name:"link",label:"Link"},
+   {name:"status",label:"Status Pembelian"},
+   {name:"pic",label:"PIC"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ menu:{
+  title:"Database Menu",
+  fields:[
+   {name:"nama",label:"Nama Menu"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:()=>DB.pengaturan.kategoriCatering},
+   {name:"porsi",label:"Porsi",type:"number"},
+   {name:"harga",label:"Harga Per Porsi",type:"number"},
+   {name:"penyedia",label:"Vendor / Penyedia"},
+   {name:"bahan",label:"Bahan"},
+   {name:"deskripsi",label:"Deskripsi",type:"textarea",full:true},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ menuacara:{
+  title:"Menu Per Acara",
+  fields:[
+   {name:"menuId",label:"Menu",type:"select",
+    options:()=>DB.menu.map(x=>({value:x.id,label:x.nama}))},
+   {name:"kategori",label:"Kategori"},
+   {name:"acara",label:"Acara",type:"select",
+    options:()=>allEvents().map(x=>({value:x.id,label:x.nama}))},
+   {name:"metode",label:"Metode Penyediaan",
+    type:"select",options:["Masak Sendiri","Pesan Catering","Beli Jadi","Lainnya"]},
+   {name:"porsi",label:"Jumlah Porsi",type:"number"},
+   {name:"harga",label:"Harga Per Porsi",type:"number"},
+   {name:"penyedia",label:"Penyedia"},
+   {name:"status",label:"Status Pemesanan"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ nasiberkat:{
+  title:"Paket Nasi Berkat",
+  fields:[
+   {name:"nama",label:"Nama Paket"},
+   {name:"vendor",label:"Vendor / Penyedia"},
+   {name:"isi",label:"Isi Paket",type:"textarea",full:true},
+   {name:"porsi",label:"Jumlah Porsi",type:"number"},
+   {name:"harga",label:"Harga Per Paket / Porsi",type:"number"},
+   {name:"status",label:"Status Pemesanan"},
+   {name:"tanggal",label:"Tanggal Pemesanan",type:"date"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ belanja:{
+  title:"Daftar Belanja Bahan",
+  fields:[
+   {name:"nama",label:"Nama Bahan"},
+   {name:"jumlah",label:"Jumlah",type:"number"},
+   {name:"satuan",label:"Satuan"},
+   {name:"harga",label:"Harga",type:"number"},
+   {name:"toko",label:"Toko"},
+   {name:"status",label:"Status Pembelian"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ resep:{
+  title:"Resep",
+  fields:[
+   {name:"nama",label:"Nama Resep"},
+   {name:"porsi",label:"Jumlah Porsi",type:"number"},
+   {name:"bahan",label:"Daftar Bahan",type:"textarea",full:true},
+   {name:"cara",label:"Cara Memasak",type:"textarea",full:true},
+   {name:"biaya",label:"Estimasi Biaya",type:"number"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ perlengkapan:{
+  title:"Perlengkapan Acara",
+  fields:[
+   {name:"nama",label:"Nama Perlengkapan"},
+   {name:"jumlah",label:"Jumlah",type:"number"},
+   {name:"acara",label:"Acara",type:"select",
+    options:()=>allEvents().map(x=>({value:x.id,label:x.nama}))},
+   {name:"penyedia",label:"Penyedia"},
+   {name:"jenis",label:"Beli / Sewa"},
+   {name:"harga",label:"Harga",type:"number"},
+   {name:"status",label:"Status"},
+   {name:"pic",label:"PIC"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ moodboard:{
+  title:"Inspirasi Moodboard",
+  fields:[
+   {name:"nama",label:"Judul Inspirasi"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:()=>DB.pengaturan.kategoriMoodboard},
+   {name:"gambar",label:"Link Gambar"},
+   {name:"link",label:"Link Referensi"},
+   {name:"deskripsi",label:"Deskripsi",type:"textarea",full:true},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ layout:{
+  title:"Desain & Layout",
+  fields:[
+   {name:"nama",label:"Nama Rancangan"},
+   {name:"lokasi",label:"Lokasi / Area"},
+   {name:"gambar",label:"Link Gambar"},
+   {name:"link",label:"Link Referensi"},
+   {name:"deskripsi",label:"Deskripsi",type:"textarea",full:true},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ playlist:{
+  title:"Playlist & Musik",
+  fields:[
+   {name:"nama",label:"Judul Lagu"},
+   {name:"penyanyi",label:"Penyanyi"},
+   {name:"link",label:"Link YouTube / Spotify"},
+   {name:"kategori",label:"Kategori Momen",
+    type:"select",options:()=>DB.pengaturan.kategoriPlaylist},
+   {name:"acara",label:"Acara",type:"select",
+    options:()=>allEvents().map(x=>({value:x.id,label:x.nama}))},
+   {name:"urutan",label:"Urutan",type:"number"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ rundown:{
+  title:"Rundown Acara",
+  fields:[
+   {name:"nama",label:"Nama Kegiatan"},
+   {name:"acara",label:"Acara",type:"select",
+    options:()=>allEvents().map(x=>({value:x.id,label:x.nama}))},
+   {name:"mulai",label:"Waktu Mulai",type:"time"},
+   {name:"selesai",label:"Waktu Selesai",type:"time"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"pic",label:"PIC"},
+   {name:"perlengkapan",label:"Perlengkapan"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ panitia:{
+  title:"Panitia & PIC",
+  fields:[
+   {name:"nama",label:"Nama"},
+   {name:"kontak",label:"Nomor Kontak"},
+   {name:"jabatan",label:"Jabatan"},
+   {name:"tugas",label:"Tugas"},
+   {name:"lokasi",label:"Lokasi Tugas"},
+   {name:"waktu",label:"Waktu Bertugas"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ koordinasi:{
+  title:"Koordinasi Hari H",
+  fields:[
+   {name:"nama",label:"Nama Tugas"},
+   {name:"pihak",label:"Pihak Terkait"},
+   {name:"pic",label:"Penanggung Jawab"},
+   {name:"status",label:"Status"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ checklisthari:{
+  title:"Checklist Hari H",
+  fields:[
+   {name:"nama",label:"Nama Tugas"},
+   {name:"waktu",label:"Waktu"},
+   {name:"pic",label:"PIC"},
+   {name:"status",label:"Status",
+    type:"select",options:["Belum","Proses","Selesai"]},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ cadangan:{
+  title:"Rencana Cadangan",
+  fields:[
+   {name:"risiko",label:"Risiko / Masalah"},
+   {name:"situasi",label:"Situasi yang Mungkin Terjadi",type:"textarea",full:true},
+   {name:"penanganan",label:"Rencana Penanganan",type:"textarea",full:true},
+   {name:"pic",label:"PIC"},
+   {name:"kontak",label:"Kontak Darurat"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ dokumentasi:{
+  title:"Dokumentasi Acara",
+  fields:[
+   {name:"nama",label:"Nama Dokumentasi"},
+   {name:"jenis",label:"Foto / Video / Album"},
+   {name:"vendor",label:"Vendor Dokumentasi"},
+   {name:"link",label:"Link Google Drive"},
+   {name:"album",label:"Nama Album"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ evaluasi:{
+  title:"Evaluasi & Penyelesaian",
+  fields:[
+   {name:"nama",label:"Hal yang Diselesaikan"},
+   {name:"kategori",label:"Kategori"},
+   {name:"pic",label:"PIC"},
+   {name:"deadline",label:"Deadline",type:"date"},
+   {name:"status",label:"Status"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ arsip:{
+  title:"Arsip Pernikahan",
+  fields:[
+   {name:"nama",label:"Nama Arsip"},
+   {name:"kategori",label:"Kategori"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"link",label:"Link File"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ catatan:{
+  title:"Catatan & Diskusi",
+  fields:[
+   {name:"nama",label:"Judul Catatan"},
+   {name:"kategori",label:"Kategori"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"status",label:"Status"},
+   {name:"isi",label:"Isi Catatan",type:"textarea",full:true}
+  ]
+ },
+
+ kontak:{
+  title:"Kontak Penting",
+  fields:[
+   {name:"nama",label:"Nama"},
+   {name:"kategori",label:"Kategori"},
+   {name:"jabatan",label:"Hubungan / Jabatan"},
+   {name:"nomor",label:"Nomor WhatsApp"},
+   {name:"alamat",label:"Alamat"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]
+ }
+
+};
+
+/* =====================================================
+ RENDER GENERIC MODULE
+===================================================== */
+
+function renderGenericModule(module){
+
+ const cfg=MODULE_CONFIG[module];
+ const records=DB[module]||[];
+
+ const button=`
+ <button class="btn btn-primary"
+ onclick="showGenericForm('${module}')">
+ + Tambah Data
+ </button>`;
+
+ let filtered=records.filter(x=>
+  JSON.stringify(x).toLowerCase().includes(currentSearch.toLowerCase())
+ );
+
+ const search=`
+ <div class="filter-row">
+ <input placeholder="Cari data..."
+ value="${escapeHTML(currentSearch)}"
+ oninput="currentSearch=this.value;renderPage()">
+ </div>`;
+
+ const headers=[
+  "Informasi",
+  "Detail",
+  "Aksi"
+ ];
+
+ const rows=filtered.map(x=>`
+ <tr>
+ <td><b>${escapeHTML(x.nama||x.risiko||x.menuId||"-")}</b></td>
+ <td>
+ ${escapeHTML(
+  x.catatan||x.deskripsi||x.status||x.kategori||"-"
+ )}
+ </td>
+ <td>${recordActions(module,x.id)}</td>
+ </tr>
+ `);
+
+ return `
+ ${pageHeader(cfg.title,"Kelola dan simpan seluruh informasi pada modul ini.",button)}
+ ${card("Daftar Data",search+tableHTML(headers,rows))}
+ `;
+}
+
+</script>
+<script>
+
+/* =====================================================
+ DETAIL PERNIKAHAN
+===================================================== */
+
+function renderDetail(){
+ const d=DB.detail||{};
+
+ return `
+ ${pageHeader("Detail Pernikahan","Informasi CPP, CPW, dan rencana hari pernikahan.")}
+
+ <div class="card">
+ <h3 class="card-title">Informasi CPP</h3>
+ ${formHTML([
+  {name:"cppNama",label:"Nama Lengkap"},
+  {name:"cppPanggilan",label:"Nama Panggilan"},
+  {name:"cppLahir",label:"Tempat dan Tanggal Lahir"},
+  {name:"cppOrtu",label:"Nama Orang Tua"},
+  {name:"cppAlamat",label:"Alamat",full:true},
+  {name:"cppKontak",label:"Nomor Kontak"},
+  {name:"cppFoto",label:"Link Foto"}
+ ],d)}
+ </div>
+
+ <div class="card">
+ <h3 class="card-title">Informasi CPW</h3>
+ ${formHTML([
+  {name:"cpwNama",label:"Nama Lengkap"},
+  {name:"cpwPanggilan",label:"Nama Panggilan"},
+  {name:"cpwLahir",label:"Tempat dan Tanggal Lahir"},
+  {name:"cpwOrtu",label:"Nama Orang Tua"},
+  {name:"cpwAlamat",label:"Alamat",full:true},
+  {name:"cpwKontak",label:"Nomor Kontak"},
+  {name:"cpwFoto",label:"Link Foto"}
+ ],d)}
+ </div>
+
+ <div class="card">
+ <h3 class="card-title">Informasi Pernikahan</h3>
+ ${formHTML([
+  {name:"tanggalAkad",label:"Tanggal Akad",type:"date"},
+  {name:"tanggalResepsi",label:"Tanggal Resepsi",type:"date"},
+  {name:"lokasiAkad",label:"Lokasi Akad"},
+  {name:"lokasiResepsi",label:"Lokasi Resepsi"},
+  {name:"tema",label:"Tema Pernikahan"},
+  {name:"konsep",label:"Konsep Pernikahan"},
+  {name:"targetBudget",label:"Target Anggaran",type:"number"},
+  {name:"keluarga",label:"Informasi Keluarga",type:"textarea",full:true},
+  {name:"catatan",label:"Catatan Tambahan",type:"textarea",full:true}
+ ],d)}
+ <div class="action-row mt-15">
+ <button class="btn btn-primary" onclick="saveDetail()">Simpan Detail Pernikahan</button>
+ </div>
+ </div>
+ `;
+}
+
+function saveDetail(){
+ DB.detail={
+  ...DB.detail,
+  ...getFormData()
+ };
+ saveDB();
+ alert("Detail pernikahan berhasil disimpan.");
+ renderPage();
+}
+
+/* =====================================================
+ MANAJEMEN ACARA
+===================================================== */
+
+function renderAcara(){
+ const rows=DB.acara.map(x=>`
+ <tr>
+ <td>${escapeHTML(x.nama)}</td>
+ <td>${x.aktif===false?"Nonaktif":"Aktif"}</td>
+ <td>
+ <button class="btn btn-secondary btn-small"
+ onclick="editAcara('${x.id}')">Edit</button>
+ <button class="btn btn-danger btn-small"
+ onclick="hapusAcara('${x.id}')">Hapus</button>
+ </td>
+ </tr>
+ `);
+
+ return `
+ ${pageHeader("Manajemen Acara","Kelola semua acara pernikahan.",
+ `<button class="btn btn-primary" onclick="formAcara()">+ Tambah Acara</button>`)}
+ ${card("Daftar Acara",tableHTML(["Nama Acara","Status","Aksi"],rows))}
+ `;
+}
+
+function formAcara(id=null){
+ const x=DB.acara.find(a=>a.id===id)||{};
+
+ openModal(
+  id?"Edit Acara":"Tambah Acara",
+  formHTML([
+   {name:"nama",label:"Nama Acara"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"mulai",label:"Waktu Mulai",type:"time"},
+   {name:"selesai",label:"Waktu Selesai",type:"time"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"konsep",label:"Konsep",type:"textarea",full:true},
+   {name:"aktif",label:"Acara Aktif",type:"checkbox",value:x.aktif!==false}
+  ],x),
+  `<button class="btn btn-primary" onclick="saveAcara('${id||""}')">Simpan</button>`
+ );
+}
+
+function saveAcara(id){
+ const d=getFormData();
+ if(!d.nama)return alert("Nama acara wajib diisi.");
+
+ d.aktif=!!d.aktif;
+
+ if(id){
+  const index=DB.acara.findIndex(x=>x.id===id);
+  DB.acara[index]={...DB.acara[index],...d};
+ }else{
+  DB.acara.push({id:uid(),...d});
+ }
+
+ saveDB();
+ closeModal();
+ renderPage();
+}
+
+function editAcara(id){formAcara(id);}
+
+function hapusAcara(id){
+ const used=DB.tamu.some(x=>(x.acara||[]).includes(id))||
+ DB.menuacara.some(x=>x.acara===id)||
+ DB.rundown.some(x=>x.acara===id);
+
+ if(used){
+  alert("Acara masih digunakan oleh data lain. Nonaktifkan acara jika tidak ingin menggunakannya lagi.");
+  return;
+ }
+
+ confirmDelete(()=>{
+  DB.acara=DB.acara.filter(x=>x.id!==id);
+  saveDB();
+  renderPage();
+ });
+}
+
+/* =====================================================
+ DAFTAR TAMU
+===================================================== */
+
+function renderTamu(){
+ const rows=DB.tamu.map(x=>`
+ <tr>
+ <td>${escapeHTML(x.nama)}</td>
+ <td>${escapeHTML(x.asal)}</td>
+ <td>${escapeHTML(x.pihak)}</td>
+ <td>${number(x.jumlahOrang)}</td>
+ <td>${escapeHTML(x.metode)}</td>
+ <td>${x.nasiBerkat?"Ya":"Tidak"}</td>
+ <td>${recordActions("tamu",x.id)}</td>
+ </tr>
+ `);
+
+ const cetak=getInvitationCount("cetak");
+ const online=getInvitationCount("online");
+
+ return `
+ ${pageHeader("Daftar Tamu Undangan","Satu baris mewakili satu undangan.",
+ `<button class="btn btn-primary" onclick="formTamu()">+ Tambah Tamu</button>`)}
+
+ <div class="grid grid-4">
+ ${stat("Total Undangan",DB.tamu.length)}
+ ${stat("Total Orang",getGuestCount())}
+ ${stat("Undangan Cetak",cetak)}
+ ${stat("Undangan Online",online)}
+ </div>
+
+ <div class="card mt-15">
+ <h3 class="card-title">Daftar Tamu</h3>
+ ${tableHTML(["Nama","Asal","Pihak","Jumlah Orang","Metode","Nasi Berkat","Aksi"],rows)}
+ </div>
+ `;
+}
+
+function formTamu(id=null){
+ const x=DB.tamu.find(a=>a.id===id)||{};
+
+ const acaraChecks=allEvents().map(a=>`
+ <label class="checkbox-line">
+ <input type="checkbox" name="acara"
+ value="${a.id}"
+ ${(x.acara||[]).includes(a.id)?"checked":""}>
+ ${escapeHTML(a.nama)}
+ </label>
+ `).join("");
+
+ openModal(
+  id?"Edit Tamu":"Tambah Tamu",
+  `
+  ${formHTML([
+   {name:"nama",label:"Nama Tamu"},
+   {name:"kategori",label:"Kategori Tamu"},
+   {name:"asal",label:"Asal / Kelompok",
+    type:"select",options:["SD","SMP","SMA","Kuliah","Kerja","Organisasi","Lainnya"]},
+   {name:"pihak",label:"Pihak Pengundang",
+    type:"select",options:["CPP","CPW","Keluarga CPP","Keluarga CPW"]},
+   {name:"jumlahOrang",label:"Jumlah Orang",type:"number",value:1},
+   {name:"kontak",label:"Nomor Kontak"},
+   {name:"metode",label:"Metode Undangan",
+    type:"select",options:["Cetak","Online","Keduanya"]},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ],x)}
+
+  <hr class="section-divider">
+  <b>Acara yang Dihadiri</b>
+  <div class="grid grid-2 mt-15">${acaraChecks||"Belum ada acara."}</div>
+
+  <hr class="section-divider">
+  <label class="checkbox-line">
+  <input type="checkbox" id="nasiBerkatCheck"
+  ${x.nasiBerkat?"checked":""}>
+  Penerima Nasi Berkat
+  </label>
+  `,
+  `<button class="btn btn-primary" onclick="saveTamu('${id||""}')">Simpan</button>`
+ );
+}
+
+function saveTamu(id){
+ const d=getFormData();
+ d.acara=[...document.querySelectorAll('#modalBody input[name="acara"]:checked')].map(x=>x.value);
+ d.nasiBerkat=document.getElementById("nasiBerkatCheck").checked;
+ d.jumlahOrang=Math.max(1,number(d.jumlahOrang));
+
+ if(!d.nama)return alert("Nama tamu wajib diisi.");
+
+ if(id)updateRecord("tamu",id,d);
+ else addRecord("tamu",d);
+
+ closeModal();
+ renderPage();
+}
+
+MODULE_CONFIG.tamu={
+ title:"Tamu",
+ fields:[]
+};
+
+editRecord=function(module,id){
+ if(module==="tamu")return formTamu(id);
+ if(module==="vendor")return formVendor(id);
+ if(module==="barang")return formBarang(id);
+
+ const item=DB[module].find(x=>x.id===id);
+ if(item)showGenericForm(module,item);
+};
+
+/* =====================================================
+ UNDANGAN
+===================================================== */
+
+function renderUndangan(){
+ const rows=DB.tamu.map(x=>{
+  const u=DB.undangan.find(y=>y.tamuId===x.id)||{};
+
+  return `<tr>
+  <td>${escapeHTML(x.nama)}</td>
+  <td>${escapeHTML(x.metode)}</td>
+  <td>${escapeHTML(u.status||"Belum Dikirim")}</td>
+  <td>${escapeHTML(u.tanggal||"-")}</td>
+  <td>
+  <button class="btn btn-secondary btn-small"
+  onclick="formUndangan('${x.id}')">Kelola</button>
+  </td>
+  </tr>`;
+ });
+
+ return `
+ ${pageHeader("Undangan","Kelola distribusi undangan berdasarkan database tamu.")}
+ ${card("Daftar Distribusi Undangan",tableHTML(["Tamu","Metode","Status","Tanggal Kirim","Aksi"],rows))}
+ `;
+}
+
+function formUndangan(tamuId){
+ const x=DB.undangan.find(a=>a.tamuId===tamuId)||{};
+
+ openModal("Kelola Undangan",
+ formHTML([
+  {name:"desain",label:"Link Desain"},
+  {name:"link",label:"Link Undangan Online"},
+  {name:"status",label:"Status Distribusi",
+   type:"select",options:["Belum Dikirim","Disiapkan","Dikirim","Diterima"]},
+  {name:"tanggal",label:"Tanggal Pengiriman",type:"date"},
+  {name:"catatan",label:"Catatan",type:"textarea",full:true}
+ ],x),
+ `<button class="btn btn-primary" onclick="saveUndangan('${tamuId}')">Simpan</button>`
+ );
+}
+
+function saveUndangan(tamuId){
+ const d=getFormData();
+ const old=DB.undangan.find(x=>x.tamuId===tamuId);
+
+ if(old)Object.assign(old,d);
+ else DB.undangan.push({id:uid(),tamuId,...d});
+
+ saveDB();
+ closeModal();
+ renderPage();
+}
+
+/* =====================================================
+ DATABASE VENDOR
+===================================================== */
+
+function formVendor(id=null){
+ const x=DB.vendor.find(v=>v.id===id)||{};
+
+ openModal(
+  id?"Edit Vendor":"Tambah Vendor",
+  `
+  <div class="form-group">
+  <label>Jenis Vendor</label>
+  <select id="vendorType" onchange="toggleVendorForm()">
+   <option value="Satuan" ${x.jenis!=="Paket"?"selected":""}>Vendor Satuan</option>
+   <option value="Paket" ${x.jenis==="Paket"?"selected":""}>Vendor Paket</option>
+  </select>
+  </div>
+
+  <div id="vendorFormBody" class="mt-15"></div>
+  `,
+  `<button class="btn btn-primary" onclick="saveVendor('${id||""}')">Simpan Vendor</button>`
+ );
+
+ setTimeout(()=>toggleVendorForm(x),0);
+}
+
+function toggleVendorForm(old={}){
+ const type=document.getElementById("vendorType").value;
+ const body=document.getElementById("vendorFormBody");
+
+ if(type==="Satuan"){
+  body.innerHTML=formHTML([
+   {name:"nama",label:"Nama Vendor"},
+   {name:"kategori",label:"Kategori Layanan",type:"select",options:vendorCategories()},
+   {name:"pic",label:"Nama Pemilik / PIC"},
+   {name:"wa",label:"Nomor WhatsApp"},
+   {name:"instagram",label:"Instagram"},
+   {name:"alamat",label:"Alamat"},
+   {name:"website",label:"Website / Portofolio"},
+   {name:"foto",label:"Link Foto"},
+   {name:"deskripsi",label:"Deskripsi",type:"textarea",full:true},
+   {name:"layanan",label:"Nama Layanan"},
+   {name:"harga",label:"Harga",type:"number"},
+   {name:"detailLayanan",label:"Deskripsi Layanan",type:"textarea",full:true},
+   {name:"fasilitas",label:"Fasilitas",type:"textarea",full:true},
+   {name:"durasi",label:"Durasi"},
+   {name:"kapasitas",label:"Kapasitas"},
+   {name:"kelebihan",label:"Kelebihan",type:"textarea",full:true},
+   {name:"kekurangan",label:"Kekurangan",type:"textarea",full:true},
+   {name:"review",label:"Review",type:"textarea",full:true},
+   {name:"ketentuan",label:"Ketentuan",type:"textarea",full:true},
+   {name:"pembayaran",label:"Informasi Pembayaran",type:"textarea",full:true},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ],old);
+ }else{
+  body.innerHTML=`
+   <h4 class="subsection-title">IDENTITAS VENDOR UTAMA</h4>
+   ${formHTML([
+    {name:"nama",label:"Nama Vendor Utama"},
+    {name:"pic",label:"Nama Pemilik / PIC"},
+    {name:"wa",label:"Nomor WhatsApp"},
+    {name:"instagram",label:"Instagram"},
+    {name:"alamat",label:"Alamat"},
+    {name:"website",label:"Website / Portofolio"},
+    {name:"foto",label:"Link Foto"},
+    {name:"deskripsi",label:"Deskripsi Vendor",type:"textarea",full:true}
+   ],old)}
+
+   <hr class="section-divider">
+   <h4 class="subsection-title">INFORMASI PAKET</h4>
+   ${formHTML([
+    {name:"namaPaket",label:"Nama Paket"},
+    {name:"hargaPaket",label:"Harga Paket",type:"number"},
+    {name:"durasi",label:"Durasi"},
+    {name:"deskripsiPaket",label:"Deskripsi Paket",type:"textarea",full:true},
+    {name:"ketentuanBayar",label:"Ketentuan Pembayaran",type:"textarea",full:true},
+    {name:"pembatalan",label:"Ketentuan Pembatalan",type:"textarea",full:true},
+    {name:"catatan",label:"Catatan",type:"textarea",full:true}
+   ],old)}
+
+   <hr class="section-divider">
+   <div class="action-row">
+    <h4 class="subsection-title">KOMPONEN PAKET</h4>
+    <button class="btn btn-secondary btn-small"
+    onclick="addVendorComponent()">+ Tambah Kategori</button>
+   </div>
+   <div id="componentContainer"></div>
+  `;
+
+  setTimeout(()=>{
+   (old.komponen||[]).forEach(c=>addVendorComponent(c));
+  },0);
+ }
+}
+
+function addVendorComponent(c={}){
+ const container=document.getElementById("componentContainer");
+ if(!container)return;
+
+ const id=uid();
+
+ const html=document.createElement("div");
+ html.className="vendor-component";
+ html.dataset.componentId=id;
+
+ html.innerHTML=`
+ <div class="action-row" style="justify-content:space-between">
+  <b>KOMPONEN PAKET</b>
+  <button class="btn btn-danger btn-small"
+  onclick="this.closest('.vendor-component').remove()">Hapus Kategori</button>
+ </div>
+
+ <div class="form-grid mt-15">
+  <div class="form-group">
+   <label>Kategori</label>
+   <select data-field="kategori">
+    <option value="">Pilih Kategori</option>
+    ${vendorCategories().map(v=>`
+     <option ${v===c.kategori?"selected":""}>${escapeHTML(v)}</option>
+    `).join("")}
+   </select>
+  </div>
+
+  <div class="form-group">
+   <label>Nama Vendor Pelaksana</label>
+   <input data-field="vendorPelaksana"
+   value="${escapeHTML(c.vendorPelaksana||"")}">
+  </div>
+
+  <div class="form-group">
+   <label>Pemilik / PIC</label>
+   <input data-field="pic" value="${escapeHTML(c.pic||"")}">
+  </div>
+
+  <div class="form-group">
+   <label>WhatsApp</label>
+   <input data-field="wa" value="${escapeHTML(c.wa||"")}">
+  </div>
+
+  <div class="form-group">
+   <label>Instagram</label>
+   <input data-field="instagram" value="${escapeHTML(c.instagram||"")}">
+  </div>
+
+  <div class="form-group">
+   <label>Alamat</label>
+   <input data-field="alamat" value="${escapeHTML(c.alamat||"")}">
+  </div>
+
+  <div class="form-group full">
+   <label>Rincian yang Didapat</label>
+   <textarea data-field="rincian">${escapeHTML(c.rincian||"")}</textarea>
+  </div>
+
+  <div class="form-group full">
+   <label>Fasilitas</label>
+   <textarea data-field="fasilitas">${escapeHTML(c.fasilitas||"")}</textarea>
+  </div>
+
+  <div class="form-group">
+   <label>Jumlah Orang / Kapasitas</label>
+   <input data-field="kapasitas" value="${escapeHTML(c.kapasitas||"")}">
+  </div>
+
+  <div class="form-group">
+   <label>Durasi</label>
+   <input data-field="durasi" value="${escapeHTML(c.durasi||"")}">
+  </div>
+
+  <div class="form-group full">
+   <label>Kelebihan</label>
+   <textarea data-field="kelebihan">${escapeHTML(c.kelebihan||"")}</textarea>
+  </div>
+
+  <div class="form-group full">
+   <label>Kekurangan</label>
+   <textarea data-field="kekurangan">${escapeHTML(c.kekurangan||"")}</textarea>
+  </div>
+
+  <div class="form-group full">
+   <label>Review</label>
+   <textarea data-field="review">${escapeHTML(c.review||"")}</textarea>
+  </div>
+
+  <div class="form-group full">
+   <label>Ketentuan</label>
+   <textarea data-field="ketentuan">${escapeHTML(c.ketentuan||"")}</textarea>
+  </div>
+
+  <div class="form-group full">
+   <label>Catatan</label>
+   <textarea data-field="catatan">${escapeHTML(c.catatan||"")}</textarea>
+  </div>
+ </div>
+ `;
+
+ container.appendChild(html);
+}
+
+function collectComponents(){
+ return [...document.querySelectorAll(".vendor-component")].map(el=>{
+  const data={};
+
+  el.querySelectorAll("[data-field]").forEach(input=>{
+   data[input.dataset.field]=input.value;
+  });
+
+  return data;
+ });
+}
+
+function saveVendor(id){
+ const type=document.getElementById("vendorType").value;
+ const body=document.getElementById("vendorFormBody");
+
+ const forms=body.querySelectorAll("form");
+ let data={};
+
+ forms.forEach(f=>{
+  const fd=new FormData(f);
+  fd.forEach((v,k)=>data[k]=v);
+ });
+
+ data.jenis=type;
+
+ if(!data.nama)return alert("Nama vendor wajib diisi.");
+
+ if(type==="Paket"){
+  data.komponen=collectComponents();
+
+  if(!data.namaPaket)return alert("Nama paket wajib diisi.");
+
+  if(data.komponen.length===0){
+   if(!confirm("Belum ada kategori komponen. Tetap simpan paket?"))return;
+  }
+ }else{
+  data.komponen=[];
+ }
+
+ if(id)updateRecord("vendor",id,data);
+ else addRecord("vendor",data);
+
+ closeModal();
+ renderPage();
+}
+
+function renderVendor(){
+ const rows=DB.vendor.map(x=>`
+ <tr>
+ <td><b>${escapeHTML(x.nama)}</b></td>
+ <td>${escapeHTML(x.jenis)}</td>
+ <td>${escapeHTML(x.jenis==="Paket"?
+  x.komponen.map(c=>c.kategori).join(", "):x.kategori)}</td>
+ <td>${rupiah(x.jenis==="Paket"?x.hargaPaket:x.harga)}</td>
+ <td>${escapeHTML(x.wa||"-")}</td>
+ <td>
+ <button class="btn btn-secondary btn-small"
+ onclick="detailVendor('${x.id}')">Detail</button>
+ <button class="btn btn-secondary btn-small"
+ onclick="formVendor('${x.id}')">Edit</button>
+ <button class="btn btn-danger btn-small"
+ onclick="deleteVendor('${x.id}')">Hapus</button>
+ </td>
+ </tr>
+ `);
+
+ return `
+ ${pageHeader("Database Vendor","Kelola vendor satuan dan vendor paket.",
+ `<button class="btn btn-primary" onclick="formVendor()">+ Tambah Vendor</button>`)}
+ ${card("Database Vendor",tableHTML(["Vendor","Jenis","Kategori","Harga","Kontak","Aksi"],rows))}
+ `;
+}
+
+function detailVendor(id){
+ const x=getVendor(id);
+ if(!x)return;
+
+ let body=`
+ <p><b>${escapeHTML(x.nama)}</b></p>
+ <p>Jenis: ${escapeHTML(x.jenis)}</p>
+ <p>WhatsApp: ${escapeHTML(x.wa||"-")}</p>
+ <p>Instagram: ${escapeHTML(x.instagram||"-")}</p>
+ <p>Alamat: ${escapeHTML(x.alamat||"-")}</p>
+ `;
+
+ if(x.jenis==="Paket"){
+  body+=`<hr><h4>${escapeHTML(x.namaPaket)}</h4>
+  <p>Harga Paket: ${rupiah(x.hargaPaket)}</p>`;
+
+  x.komponen.forEach(c=>{
+   body+=`
+   <div class="vendor-component">
+    <b>${escapeHTML(c.kategori)}</b>
+    <p>Vendor Pelaksana: ${escapeHTML(c.vendorPelaksana)}</p>
+    <p>Rincian: ${escapeHTML(c.rincian)}</p>
+    <p>Fasilitas: ${escapeHTML(c.fasilitas)}</p>
+    <p>Kelebihan: ${escapeHTML(c.kelebihan)}</p>
+    <p>Kekurangan: ${escapeHTML(c.kekurangan)}</p>
+    <p>Review: ${escapeHTML(c.review)}</p>
+   </div>`;
+  });
+ }else{
+  body+=`
+   <p>Layanan: ${escapeHTML(x.layanan)}</p>
+   <p>Harga: ${rupiah(x.harga)}</p>
+   <p>Fasilitas: ${escapeHTML(x.fasilitas)}</p>
+   <p>Kelebihan: ${escapeHTML(x.kelebihan)}</p>
+   <p>Kekurangan: ${escapeHTML(x.kekurangan)}</p>
+   <p>Review: ${escapeHTML(x.review)}</p>
+  `;
+ }
+
+ openModal("Detail Vendor",body,
+ `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`);
+}
+
+function deleteVendor(id){
+ const used=DB.pilihanVendor.some(x=>x.vendorId===id)||
+ DB.perbandinganVendor.some(x=>JSON.stringify(x).includes(id));
+
+ if(used){
+  alert("Vendor masih digunakan pada pilihan atau perbandingan. Ubah keterkaitannya terlebih dahulu.");
+  return;
+ }
+
+ deleteRecord("vendor",id);
+}
+
+/* =====================================================
+ PANDUAN DETAIL VENDOR
+===================================================== */
+
+const GUIDE_DEFAULTS={
+ "MUA":[
+ "Portofolio","Pengalaman","Gaya Makeup","Produk yang Digunakan",
+ "Makeup Trial","Jumlah Makeup Artist","Makeup Keluarga",
+ "Touch-up","Durasi","Transportasi","Biaya Tambahan",
+ "Ketentuan Pembatalan"
+ ],
+ "Dekorasi":[
+ "Konsep Dekorasi","Desain Pelaminan","Bunga","Backdrop",
+ "Lighting","Karpet","Area Keluarga","Pemasangan",
+ "Pembongkaran","Transportasi","Biaya Tambahan"
+ ]
+};
+
+function renderPanduan(){
+ let html="";
+
+ vendorCategories().forEach(cat=>{
+  const guide=DB.panduan[cat]||{
+   items:GUIDE_DEFAULTS[cat]||[
+    "Portofolio","Pengalaman","Fasilitas",
+    "Harga","Durasi","Ketentuan","Biaya Tambahan"
+   ]
+  };
+
+  html+=`
+  <div class="card">
+   <h3 class="card-title">${escapeHTML(cat)}</h3>
+   ${guide.items.map((item,i)=>`
+    <div class="checkbox-line" style="margin:10px 0">
+     <input type="checkbox"
+     ${guide["done_"+i]?"checked":""}
+     onchange="updateGuide('${cat}',${i},this.checked)">
+     ${escapeHTML(item)}
+     <button class="btn btn-secondary btn-small"
+     onclick="guideNote('${cat}',${i})">Catatan</button>
+    </div>
+   `).join("")}
+   <button class="btn btn-secondary btn-small"
+   onclick="addGuideItem('${cat}')">+ Tambah Pemeriksaan</button>
+  </div>`;
+ });
+
+ return pageHeader("Panduan Detail Vendor","Daftar pemeriksaan sesuai kategori vendor.")+html;
+}
+
+function updateGuide(cat,i,value){
+ DB.panduan[cat]=DB.panduan[cat]||{
+  items:GUIDE_DEFAULTS[cat]||[
+   "Portofolio","Pengalaman","Fasilitas","Harga","Durasi","Ketentuan"
+  ]
+ };
+ DB.panduan[cat]["done_"+i]=value;
+ saveDB();
+}
+
+function guideNote(cat,i){
+ const g=DB.panduan[cat]||{items:[]};
+ const key="note_"+i;
+ openModal("Catatan Pemeriksaan",
+ `<textarea id="guideNoteInput" style="width:100%;min-height:120px">${escapeHTML(g[key]||"")}</textarea>`,
+ `<button class="btn btn-primary" onclick="
+ DB.panduan['${cat}']=DB.panduan['${cat}']||{items:[]};
+ DB.panduan['${cat}']['${key}']=document.getElementById('guideNoteInput').value;
+ saveDB();closeModal();
+ ">Simpan</button>`);
+}
+
+function addGuideItem(cat){
+ const name=prompt("Nama pemeriksaan baru:");
+ if(!name)return;
+
+ DB.panduan[cat]=DB.panduan[cat]||{
+  items:GUIDE_DEFAULTS[cat]||[]
+ };
+
+ DB.panduan[cat].items.push(name);
+ saveDB();
+ renderPage();
+}
+
+/* =====================================================
+ PERBANDINGAN VENDOR
+===================================================== */
+
+function createVendorComparison(){
+ const name=prompt("Nama perbandingan:");
+ if(!name)return;
+
+ DB.perbandinganVendor.push({
+  id:uid(),
+  nama:name,
+  alternatif:[
+   {id:uid(),nama:"Alternatif A",jenis:"Satuan",pilihan:[]},
+   {id:uid(),nama:"Alternatif B",jenis:"Paket",pilihan:[]},
+   {id:uid(),nama:"Alternatif C",jenis:"Kombinasi",pilihan:[]}
+  ],
+  terpilih:null
+ });
+
+ saveDB();
+ renderPage();
+}
+
+function renderBandingVendor(){
+ const cards=DB.perbandinganVendor.map(c=>`
+ <div class="card">
+ <div class="action-row" style="justify-content:space-between">
+  <h3 class="card-title">${escapeHTML(c.nama)}</h3>
+  <button class="btn btn-danger btn-small"
+  onclick="deleteComparison('${c.id}')">Hapus</button>
+ </div>
+
+ <button class="btn btn-secondary btn-small"
+ onclick="addAlternative('${c.id}')">+ Tambah Alternatif</button>
+
+ <div class="grid mt-15">
+ ${c.alternatif.map(a=>`
+  <div class="alternative-card">
+   <h4>${escapeHTML(a.nama)}</h4>
+   <select onchange="setAlternativeType('${c.id}','${a.id}',this.value)">
+    ${["Satuan","Paket","Kombinasi"].map(t=>
+     `<option ${a.jenis===t?"selected":""}>${t}</option>`
+    ).join("")}
+   </select>
+
+   <div class="mt-15">
+    <button class="btn btn-secondary btn-small"
+    onclick="configureAlternative('${c.id}','${a.id}')">
+    Atur Vendor
+    </button>
+   </div>
+
+   <div class="mt-15">
+    ${a.pilihan.map(p=>`
+     <p class="text-muted">${escapeHTML(p.kategori)}:
+     ${escapeHTML(p.namaVendor||p.namaPaket||"-")}</p>
+    `).join("")}
+   </div>
+
+   <button class="btn btn-primary btn-small mt-15"
+   onclick="chooseAlternative('${c.id}','${a.id}')">
+   Pilih Alternatif
+   </button>
+  </div>
+ `).join("")}
+ </div>
+ </div>
+ `).join("");
+
+ return `
+ ${pageHeader("Perbandingan Vendor","Bandingkan tiga atau lebih alternatif susunan vendor.",
+ `<button class="btn btn-primary" onclick="createVendorComparison()">+ Buat Perbandingan</button>`)}
+ ${cards||'<div class="card empty-state">Belum ada perbandingan.</div>'}
+ `;
+}
+
+function deleteComparison(id){
+ confirmDelete(()=>{
+  DB.perbandinganVendor=DB.perbandinganVendor.filter(x=>x.id!==id);
+  saveDB();
+  renderPage();
+ });
+}
+
+function addAlternative(id){
+ const c=DB.perbandinganVendor.find(x=>x.id===id);
+ if(!c)return;
+
+ const nama=prompt("Nama alternatif:");
+ if(!nama)return;
+
+ c.alternatif.push({
+  id:uid(),nama,jenis:"Satuan",pilihan:[]
+ });
+
+ saveDB();
+ renderPage();
+}
+
+function setAlternativeType(cid,aid,type){
+ const c=DB.perbandinganVendor.find(x=>x.id===cid);
+ const a=c?.alternatif.find(x=>x.id===aid);
+ if(!a)return;
+
+ a.jenis=type;
+ a.pilihan=[];
+ saveDB();
+ renderPage();
+}
+
+function configureAlternative(cid,aid){
+ const c=DB.perbandinganVendor.find(x=>x.id===cid);
+ const a=c?.alternatif.find(x=>x.id===aid);
+ if(!a)return;
+
+ const categories=vendorCategories();
+
+ let html=categories.map(cat=>{
+  const current=a.pilihan.find(x=>x.kategori===cat)||{};
+  let choices=[];
+
+  if(a.jenis==="Satuan"||a.jenis==="Kombinasi"){
+   choices=DB.vendor.filter(v=>v.jenis==="Satuan"&&v.kategori===cat)
+   .map(v=>({value:"S:"+v.id,label:v.nama}));
+  }
+
+  if(a.jenis==="Paket"||a.jenis==="Kombinasi"){
+   DB.vendor.filter(v=>v.jenis==="Paket").forEach(v=>{
+    (v.komponen||[]).filter(k=>k.kategori===cat).forEach(k=>{
+     choices.push({
+      value:"P:"+v.id+":"+k.vendorPelaksana,
+      label:v.nama+" — "+k.vendorPelaksana
+     });
+    });
+   });
+  }
+
+  return `
+  <div class="form-group">
+   <label>${escapeHTML(cat)}</label>
+   <select data-category="${escapeHTML(cat)}">
+    <option value="">Belum dipilih</option>
+    ${choices.map(o=>`
+     <option value="${escapeHTML(o.value)}"
+     ${current.ref===o.value?"selected":""}>
+     ${escapeHTML(o.label)}
+     </option>
+    `).join("")}
+   </select>
+  </div>`;
+ }).join("");
+
+ openModal("Atur "+a.nama,
+ `<div class="form-grid">${html}</div>`,
+ `<button class="btn btn-primary" onclick="saveAlternativeChoices('${cid}','${aid}')">Simpan Pilihan</button>`
+ );
+}
+
+function saveAlternativeChoices(cid,aid){
+ const c=DB.perbandinganVendor.find(x=>x.id===cid);
+ const a=c.alternatif.find(x=>x.id===aid);
+
+ a.pilihan=[...document.querySelectorAll("#modalBody select[data-category]")].filter(s=>s.value).map(s=>{
+  const ref=s.value;
+  const parts=ref.split(":");
+
+  if(parts[0]==="S"){
+   const v=getVendor(parts[1]);
+   return {
+    kategori:s.dataset.category,
+    ref,
+    namaVendor:v?.nama||"",
+    harga:number(v?.harga),
+    jenis:"Satuan",
+    vendorId:v?.id
+   };
+  }
+
+  const v=getVendor(parts[1]);
+  const component=v?.komponen.find(k=>k.vendorPelaksana===parts.slice(2).join(":")&&k.kategori===s.dataset.category);
+
+  return {
+   kategori:s.dataset.category,
+   ref,
+   namaVendor:component?.vendorPelaksana||"",
+   namaPaket:v?.namaPaket||"",
+   vendorUtama:v?.nama||"",
+   harga:0,
+   jenis:"Paket",
+   vendorId:v?.id,
+   komponen:component
+  };
+ });
+
+ saveDB();
+ closeModal();
+ renderPage();
+}
+
+function chooseAlternative(cid,aid){
+ const c=DB.perbandinganVendor.find(x=>x.id===cid);
+ const a=c.alternatif.find(x=>x.id===aid);
+
+ if(!confirm("Pilih "+a.nama+" sebagai alternatif vendor?"))return;
+
+ c.terpilih=aid;
+
+ DB.pilihanVendor= a.pilihan.map(p=>({
+  id:uid(),
+  perbandinganId:cid,
+  alternatifId:aid,
+  ...p
+ }));
+
+ saveDB();
+ renderPage();
+}
+
+/* =====================================================
+ PILIHAN VENDOR
+===================================================== */
+
+function renderPilihanVendor(){
+ const rows=DB.pilihanVendor.map(x=>`
+ <tr>
+ <td>${escapeHTML(x.kategori)}</td>
+ <td>${escapeHTML(x.vendorUtama||x.namaVendor)}</td>
+ <td>${escapeHTML(x.namaPaket||"-")}</td>
+ <td>${escapeHTML(x.namaVendor||"-")}</td>
+ <td>${rupiah(x.harga)}</td>
+ </tr>
+ `);
+
+ return `
+ ${pageHeader("Pilihan Vendor","Daftar vendor dari alternatif yang telah dipilih.")}
+ ${card("Vendor Terpilih",tableHTML(["Kategori","Vendor Utama","Paket","Pelaksana","Harga"],rows))}
+ `;
+}
+
+/* =====================================================
+ DATABASE SESERAHAN
+===================================================== */
+
+function allSubcategories(){
+ return (DB.pengaturan.kategoriSeserahan||[]).flatMap(c=>
+  c.sub.map(s=>({kategori:c.nama,sub:s}))
+ );
+}
+
+function formBarang(id=null){
+ const x=DB.barang.find(a=>a.id===id)||{};
+ const categories=DB.pengaturan.kategoriSeserahan||[];
+
+ openModal(id?"Edit Barang":"Tambah Barang",
+ `
+ <div class="form-grid">
+ ${formHTML([
+  {name:"nama",label:"Nama Barang"},
+  {name:"kategori",label:"Kategori",
+   type:"select",options:categories.map(c=>c.nama)},
+  {name:"subkategori",label:"Subkategori",
+   type:"select",options:[]},
+  {name:"foto",label:"Link Foto"},
+  {name:"link",label:"Link Pembelian"},
+  {name:"harga",label:"Harga",type:"number"},
+  {name:"toko",label:"Toko / Penjual"},
+  {name:"sumber",label:"Sumber Pembelian",
+   type:"select",options:["Shopee","Tokopedia","Offline","Lainnya"]},
+  {name:"kelebihan",label:"Kelebihan",type:"textarea",full:true},
+  {name:"kekurangan",label:"Kekurangan",type:"textarea",full:true},
+  {name:"review",label:"Review",type:"textarea",full:true},
+  {name:"catatan",label:"Catatan",type:"textarea",full:true}
+ ],x)}
+ </div>
+ `,
+ `<button class="btn btn-primary" onclick="saveBarang('${id||""}')">Simpan</button>`
+ );
+
+ setTimeout(()=>{
+  const katSelect=document.querySelector('#dataForm select[name="kategori"]');
+  const subSelect=document.querySelector('#dataForm select[name="subkategori"]');
+  if(!katSelect||!subSelect)return;
+
+  const updateSubOptions=(selectedSub="")=>{
+   const found=categories.find(c=>c.nama===katSelect.value);
+   const subs=found?(found.sub||[]):[];
+
+   subSelect.innerHTML=`<option value="">Pilih Subkategori</option>`+
+    subs.map(s=>`<option value="${escapeHTML(s)}" ${String(s)===String(selectedSub)?"selected":""}>${escapeHTML(s)}</option>`).join("");
+  };
+
+  updateSubOptions(x.subkategori||"");
+
+  katSelect.addEventListener("change",()=>{
+   updateSubOptions("");
+  });
+ },0);
+}
+
+function saveBarang(id){
+ const d=getFormData();
+
+ if(!d.nama)return alert("Nama barang wajib diisi.");
+
+ if(id)updateRecord("barang",id,d);
+ else addRecord("barang",d);
+
+ closeModal();
+ renderPage();
+}
+
+function renderDatabaseBarang(){
+ const rows=DB.barang.map(x=>`
+ <tr>
+ <td>${escapeHTML(x.nama)}</td>
+ <td>${escapeHTML(x.kategori)}</td>
+ <td>${escapeHTML(x.subkategori)}</td>
+ <td>${rupiah(x.harga)}</td>
+ <td>${escapeHTML(x.sumber)}</td>
+ <td>${recordActions("barang",x.id)}</td>
+ </tr>
+ `);
+
+ return `
+ ${pageHeader("Database Seserahan","Simpan seluruh kandidat barang seserahan.",
+ `<button class="btn btn-primary" onclick="formBarang()">+ Tambah Barang</button>`)}
+ ${card("Daftar Barang",tableHTML(["Barang","Kategori","Subkategori","Harga","Sumber","Aksi"],rows))}
+ `;
+}
+
+/* =====================================================
+ PERBANDINGAN SESERAHAN
+===================================================== */
+
+function renderBandingBarang(){
+ const categories=DB.pengaturan.kategoriSeserahan||[];
+
+ let rows="";
+
+ categories.forEach(cat=>{
+  cat.sub.forEach(sub=>{
+   rows+=`
+   <tr>
+    <td><b>${escapeHTML(cat.nama)}</b><br>${escapeHTML(sub)}</td>
+    ${["A","B","C"].map(alt=>{
+     const selected=DB.perbandinganBarang.find(x=>
+      x.subkategori===sub&&x.alternatif===alt
+     )?.barangId||"";
+
+     const options=DB.barang.filter(x=>x.subkategori===sub);
+
+     const item=DB.barang.find(x=>x.id===selected);
+
+     return `
+     <td>
+      <select onchange="setComparisonItem('${escapeHTML(sub)}','${alt}',this.value)">
+       <option value="">Pilih barang</option>
+       ${options.map(o=>`
+        <option value="${o.id}" ${o.id===selected?"selected":""}>
+         ${escapeHTML(o.nama)}
+        </option>
+       `).join("")}
+      </select>
+      ${item?`<div><b>${escapeHTML(item.nama)}</b><br>${rupiah(item.harga)}</div>`:""}
+     </td>`;
+    }).join("")}
+   </tr>`;
+  });
+ });
+
+ return `
+ ${pageHeader("Perbandingan Seserahan","Bandingkan barang berdasarkan kategori dan subkategori.")}
+ ${card("Tabel Perbandingan",
+ `<div class="table-wrap"><table>
+ <thead><tr><th>Kategori / Subkategori</th><th>Alternatif A</th><th>Alternatif B</th><th>Alternatif C</th></tr></thead>
+ <tbody>${rows}</tbody>
+ </table></div>`)}
+ `;
+}
+
+function setComparisonItem(sub,alt,id){
+ DB.perbandinganBarang=DB.perbandinganBarang.filter(x=>
+  !(x.subkategori===sub&&x.alternatif===alt)
+ );
+
+ if(id){
+  DB.perbandinganBarang.push({
+   id:uid(),subkategori:sub,alternatif:alt,barangId:id
+  });
+ }
+
+ saveDB();
+ renderPage();
+}
+
+/* =====================================================
+ PILIHAN SESERAHAN
+===================================================== */
+
+function chooseBarang(id){
+ const x=DB.barang.find(a=>a.id===id);
+ if(!x)return;
+
+ if(!DB.pilihanBarang.some(a=>a.barangId===id)){
+  DB.pilihanBarang.push({
+   id:uid(),barangId:id,status:"Belum Dibeli"
+  });
+ }
+
+ saveDB();
+ renderPage();
+}
+
+function renderPilihanBarang(){
+ const rows=DB.pilihanBarang.map(x=>{
+  const b=DB.barang.find(y=>y.id===x.barangId);
+  if(!b)return "";
+
+  return `
+  <tr>
+  <td>${escapeHTML(b.kategori)}</td>
+  <td>${escapeHTML(b.subkategori)}</td>
+  <td>${escapeHTML(b.nama)}</td>
+  <td>${rupiah(b.harga)}</td>
+  <td>${escapeHTML(x.status)}</td>
+  <td>
+  <button class="btn btn-secondary btn-small"
+  onclick="updateBarangStatus('${x.id}')">Status</button>
+  <button class="btn btn-danger btn-small"
+  onclick="removeChosenBarang('${x.id}')">Hapus</button>
+  </td>
+  </tr>`;
+ });
+
+ return `
+ ${pageHeader("Pilihan Seserahan","Daftar barang yang sudah diputuskan.")}
+ ${card("Kandidat Barang",
+ tableHTML(["Kategori","Subkategori","Barang","Harga","Status","Aksi"],rows))}
+ `;
+}
+
+function updateBarangStatus(id){
+ const x=DB.pilihanBarang.find(a=>a.id===id);
+ if(!x)return;
+
+ const status=prompt("Status pembelian:",x.status);
+ if(!status)return;
+
+ x.status=status;
+ saveDB();
+ renderPage();
+}
+
+function removeChosenBarang(id){
+ deleteRecord("pilihanBarang",id);
+}
+
+</script>
+<script>
+
+/* =====================================================
+ BAGIAN 4 — PERBAIKAN FORM & DATA
+===================================================== */
+
+const originalField=field;
+
+field=function(name,label,type="text",value="",options=[],full=false){
+
+ if(typeof options==="function")options=options();
+
+ if(Array.isArray(options)){
+  options=options.map(o=>{
+   if(typeof o==="string")return o;
+   return o;
+  });
+ }
+
+ return originalField(name,label,type,value,options,full);
+};
+
+getFormData=function(){
+ const forms=document.querySelectorAll("#modalBody form, #mainContent form");
+ const result={};
+
+ forms.forEach(form=>{
+  new FormData(form).forEach((v,k)=>result[k]=v);
+
+  form.querySelectorAll('input[type="checkbox"]').forEach(x=>{
+   result[x.name]=x.checked;
+  });
+ });
+
+ return result;
+};
+
+/* =====================================================
+ DASHBOARD
+===================================================== */
+
+function getFinanceSummary(){
+ const estimate=DB.anggaran.reduce((s,x)=>s+number(x.estimate),0);
+ const actual=DB.anggaran.reduce((s,x)=>s+number(x.actual),0);
+ const target=number(DB.detail.targetBudget);
+ const unpaid=DB.pembayaran
+  .filter(x=>x.status!=="Lunas")
+  .reduce((s,x)=>s+Math.max(
+   0,
+   number(x.total)-number(x.dp)-number(x.cicilan)-number(x.pelunasan)
+  ),0);
+
+ const paid=DB.pembayaran.reduce((s,x)=>
+  s+number(x.dp)+number(x.cicilan)+number(x.pelunasan),0);
+
+ const funds=DB.dana.reduce((s,x)=>s+number(x.jumlah),0);
+
+ return {
+  estimate,actual,target,unpaid,paid,funds,
+  remaining:target-actual
+ };
+}
+
+function progressOf(list){
+ if(!list.length)return 0;
+
+ const done=list.filter(x=>
+  x.status==="Selesai"||
+  x.status==="Lunas"||
+  x.status==="Sudah Ada"||
+  x.status==="Diterima"
+ ).length;
+
+ return Math.round(done/list.length*100);
+}
+
+function progressCard(title,value){
+ return `
+ <div class="card">
+  <div class="action-row" style="justify-content:space-between">
+   <span>${title}</span>
+   <b>${value}%</b>
+  </div>
+  <div class="progress mt-15">
+   <div class="progress-bar" style="width:${value}%"></div>
+  </div>
+ </div>`;
+}
+
+function renderDashboard(){
+ const d=DB.detail;
+ const finance=getFinanceSummary();
+
+ const weddingDate=d.tanggalAkad||d.tanggalResepsi;
+ let countdown="-";
+
+ if(weddingDate){
+  const diff=Math.ceil(
+   (new Date(weddingDate+"T00:00:00")-new Date())/86400000
+  );
+
+  countdown=diff>0?diff+" Hari":diff===0?"Hari Ini":"Sudah Terlewati";
+ }
+
+ const progress=[
+  ["Checklist",progressOf(DB.checklist)],
+  ["Dokumen",progressOf(DB.dokumen)],
+  ["Vendor",DB.vendor.length?Math.round(DB.pilihanVendor.length/Math.max(1,vendorCategories().length)*100):0],
+  ["Seserahan",DB.barang.length?Math.round(DB.pilihanBarang.length/DB.barang.length*100):0],
+  ["Undangan",DB.tamu.length?100:0],
+  ["Catering",progressOf(DB.menuacara)],
+  ["Kebutuhan",progressOf(DB.kebutuhan)]
+ ];
+
+ const upcoming=DB.agenda
+ .filter(x=>x.tanggal)
+ .sort((a,b)=>a.tanggal.localeCompare(b.tanggal))
+ .slice(0,5);
+
+ const overdue=DB.timeline.filter(x=>
+  x.deadline&&
+  x.status!=="Selesai"&&
+  new Date(x.deadline+"T23:59:59")<new Date()
+ );
+
+ return `
+ <div class="welcome-card">
+  <h2>Every Detail, Every Moment, Our Beginning.</h2>
+  <p>Perjalanan menuju hari istimewa kita dimulai dari setiap detail kecil.</p>
+  <div style="margin-top:15px;font-size:12px">
+   ${escapeHTML(d.cppPanggilan||d.cppNama||"CPP")}
+   ♡
+   ${escapeHTML(d.cpwPanggilan||d.cpwNama||"CPW")}
+  </div>
+  <div class="countdown">${countdown}</div>
+  <small>Menuju hari pernikahan</small>
+ </div>
+
+ <div class="grid grid-4">
+  ${stat("Target Anggaran",rupiah(finance.target))}
+  ${stat("Estimasi Biaya",rupiah(finance.estimate))}
+  ${stat("Pengeluaran Aktual",rupiah(finance.actual))}
+  ${stat("Sisa Anggaran",rupiah(finance.remaining))}
+ </div>
+
+ <div class="grid grid-3 mt-15">
+  ${stat("Tagihan Belum Lunas",rupiah(finance.unpaid))}
+  ${stat("Total Pembayaran",rupiah(finance.paid))}
+  ${stat("Dana Masuk",rupiah(finance.funds))}
+ </div>
+
+ <div class="card mt-15">
+  <h3 class="card-title">Progress Persiapan</h3>
+  <div class="grid grid-2">
+   ${progress.map(x=>progressCard(x[0],x[1])).join("")}
+  </div>
+ </div>
+
+ <div class="grid grid-2">
+  ${card("Informasi Tamu",`
+   <div class="grid grid-2">
+    ${stat("Total Undangan",DB.tamu.length)}
+    ${stat("Total Orang",getGuestCount())}
+    ${stat("Undangan Cetak",getInvitationCount("cetak"))}
+    ${stat("Undangan Online",getInvitationCount("online"))}
+   </div>
+  `)}
+
+  ${card("Informasi Persiapan",`
+   <p>Jumlah vendor: <b>${DB.vendor.length}</b></p>
+   <p>Vendor terpilih: <b>${DB.pilihanVendor.length}</b></p>
+   <p>Barang seserahan: <b>${DB.pilihanBarang.length}</b></p>
+   <p>Agenda: <b>${DB.agenda.length}</b></p>
+   <p>Checklist selesai: <b>${progressOf(DB.checklist)}%</b></p>
+  `)}
+ </div>
+
+ <div class="grid grid-2">
+  ${card("Agenda Terdekat",upcoming.length?
+   upcoming.map(x=>`
+    <p><b>${escapeHTML(x.nama)}</b><br>
+    <small>${formatDate(x.tanggal)} · ${escapeHTML(x.waktu||"")}</small></p>
+   `).join(""):"Belum ada agenda.")}
+
+  ${card("Deadline Terlewat",overdue.length?
+   overdue.map(x=>`
+    <p><b>${escapeHTML(x.nama)}</b><br>
+    <small>${formatDate(x.deadline)}</small></p>
+   `).join(""):"Tidak ada deadline yang terlewat.")}
+ </div>
+ `;
+}
+
+/* =====================================================
+ LAPORAN KEUANGAN
+===================================================== */
+
+function renderLaporan(){
+ const f=getFinanceSummary();
+
+ const rows=DB.anggaran.map(x=>`
+ <tr>
+ <td>${escapeHTML(x.nama)}</td>
+ <td>${escapeHTML(x.kategori)}</td>
+ <td>${escapeHTML(x.acara||"-")}</td>
+ <td>${rupiah(x.estimate)}</td>
+ <td>${rupiah(x.actual)}</td>
+ <td>${escapeHTML(x.pic||"-")}</td>
+ <td>${escapeHTML(x.status||"-")}</td>
+ </tr>
+ `);
+
+ return `
+ ${pageHeader("Laporan Keuangan","Ringkasan seluruh anggaran dan transaksi.")}
+
+ <div class="grid grid-3">
+ ${stat("Target Anggaran",rupiah(f.target))}
+ ${stat("Total Estimasi",rupiah(f.estimate))}
+ ${stat("Pengeluaran Aktual",rupiah(f.actual))}
+ ${stat("Sisa Anggaran",rupiah(f.remaining))}
+ ${stat("Total Tagihan",rupiah(DB.pembayaran.reduce((s,x)=>s+number(x.total),0)))}
+ ${stat("Dana Masuk",rupiah(f.funds))}
+ </div>
+
+ <div class="card mt-15">
+ <h3 class="card-title">Rincian Pengeluaran</h3>
+ ${tableHTML(["Kebutuhan","Kategori","Acara","Estimasi","Realisasi","PIC","Status"],rows)}
+ </div>
+ `;
+}
+
+/* =====================================================
+ PENGELOLAAN HONEYMOON
+===================================================== */
+
+function formHoneymoon(id=null){
+ const x=DB.honeymoon.find(a=>a.id===id)||{};
+
+ openModal(id?"Edit Destinasi":"Tambah Destinasi",
+ formHTML([
+  {name:"nama",label:"Nama Destinasi"},
+  {name:"wilayah",label:"Wilayah / Negara"},
+  {name:"status",label:"Status",
+   type:"select",options:["Dipertimbangkan","Favorit","Terpilih"]},
+  {name:"foto",label:"Link Foto"},
+  {name:"durasi",label:"Durasi"},
+  {name:"biaya",label:"Estimasi Biaya",type:"number"},
+  {name:"deskripsi",label:"Deskripsi",type:"textarea",full:true},
+  {name:"alasan",label:"Alasan Memilih",type:"textarea",full:true},
+  {name:"link",label:"Link Referensi"},
+  {name:"catatan",label:"Catatan",type:"textarea",full:true}
+ ],x),
+ `<button class="btn btn-primary" onclick="saveHoneymoon('${id||""}')">Simpan</button>`
+ );
+}
+
+function saveHoneymoon(id){
+ const d=getFormData();
+ if(!d.nama)return alert("Nama destinasi wajib diisi.");
+
+ if(id)updateRecord("honeymoon",id,d);
+ else addRecord("honeymoon",{
+  ...d,
+  transportasi:[],
+  akomodasi:[],
+  wisata:[],
+  makanan:[],
+  itinerary:[],
+  anggaran:[],
+  packing:[]
+ });
+
+ closeModal();
+ renderPage();
+}
+
+function renderHoneymoon(){
+ return `
+ ${pageHeader("Honeymoon","Rencanakan perjalanan setelah hari pernikahan.",
+ `<button class="btn btn-primary" onclick="formHoneymoon()">+ Tambah Destinasi</button>`)}
+
+ <div class="grid grid-3">
+ ${DB.honeymoon.map(x=>`
+  <div class="card">
+   ${x.foto?`<img src="${escapeHTML(x.foto)}" style="width:100%;height:150px;object-fit:cover;border-radius:9px">`:""}
+   <h3 class="card-title mt-15">${escapeHTML(x.nama)}</h3>
+   <p>${escapeHTML(x.wilayah)}</p>
+   <span class="badge">${escapeHTML(x.status)}</span>
+   <p><b>${rupiah(x.biaya)}</b></p>
+   <button class="btn btn-primary btn-small"
+   onclick="detailHoneymoon('${x.id}')">Buka Detail</button>
+   <button class="btn btn-secondary btn-small"
+   onclick="formHoneymoon('${x.id}')">Edit</button>
+   <button class="btn btn-danger btn-small"
+   onclick="deleteRecord('honeymoon','${x.id}')">Hapus</button>
+  </div>
+ `).join("")||'<div class="card empty-state">Belum ada destinasi.</div>'}
+ </div>
+ `;
+}
+
+function detailHoneymoon(id){
+ const x=DB.honeymoon.find(a=>a.id===id);
+ if(!x)return;
+
+ const categories=[
+  ["transportasi","Transportasi",[
+   {name:"nama",label:"Jenis / Nama Transportasi"},
+   {name:"penyedia",label:"Penyedia"},
+   {name:"harga",label:"Harga",type:"number"},
+   {name:"berangkat",label:"Keberangkatan",type:"datetime-local"},
+   {name:"pulang",label:"Kepulangan",type:"datetime-local"},
+   {name:"asal",label:"Asal"},
+   {name:"tujuan",label:"Tujuan"},
+   {name:"link",label:"Link Pemesanan"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]],
+  ["akomodasi","Akomodasi",[
+   {name:"nama",label:"Nama Penginapan"},
+   {name:"alamat",label:"Alamat"},
+   {name:"harga",label:"Harga Per Malam",type:"number"},
+   {name:"malam",label:"Jumlah Malam",type:"number"},
+   {name:"foto",label:"Link Foto"},
+   {name:"link",label:"Link Pemesanan"},
+   {name:"fasilitas",label:"Fasilitas",type:"textarea",full:true},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]],
+  ["wisata","Tempat Wisata & Aktivitas",[
+   {name:"nama",label:"Nama Tempat"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"harga",label:"Harga Tiket",type:"number"},
+   {name:"jam",label:"Jam Operasional"},
+   {name:"link",label:"Link Peta"},
+   {name:"deskripsi",label:"Deskripsi",type:"textarea",full:true}
+  ]],
+  ["makanan","Makanan & Restoran",[
+   {name:"nama",label:"Nama Restoran"},
+   {name:"jenis",label:"Jenis Makanan"},
+   {name:"alamat",label:"Alamat"},
+   {name:"link",label:"Link Lokasi"},
+   {name:"harga",label:"Estimasi Harga",type:"number"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]],
+  ["itinerary","Itinerary",[
+   {name:"hari",label:"Hari"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"waktu",label:"Waktu"},
+   {name:"aktivitas",label:"Aktivitas"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"durasi",label:"Durasi"},
+   {name:"biaya",label:"Biaya",type:"number"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ]],
+  ["anggaran","Anggaran Honeymoon",[
+   {name:"nama",label:"Nama Biaya"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:["Transportasi","Akomodasi","Makanan","Tempat wisata","Aktivitas","Belanja","Souvenir","Dana darurat","Lainnya"]},
+   {name:"estimasi",label:"Estimasi",type:"number"},
+   {name:"realisasi",label:"Realisasi",type:"number"}
+  ]],
+  ["packing","Packing List",[
+   {name:"nama",label:"Nama Barang"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:["Pakaian","Perlengkapan mandi","Dokumen perjalanan","Obat dan kebutuhan pribadi","Elektronik","Lainnya"]}
+  ]]
+ ];
+
+ const html=categories.map(([key,title,fields])=>{
+  const records=x[key]||[];
+
+  return `
+  <div class="card">
+   <div class="action-row" style="justify-content:space-between">
+    <h3 class="card-title">${title}</h3>
+    <button class="btn btn-primary btn-small"
+    onclick="honeymoonAdd('${id}','${key}')">+ Tambah</button>
+   </div>
+
+   ${records.map(r=>`
+    <div class="vendor-component">
+     <b>${escapeHTML(r.nama||r.aktivitas||r.hari||"-")}</b>
+     ${key==="packing"?`
+      <label class="checkbox-line">
+       <input type="checkbox" ${r.done?"checked":""}
+       onchange="honeymoonCheck('${id}','${key}','${r.id}',this.checked)">
+       Selesai
+      </label>`:""}
+     <p>${escapeHTML(r.catatan||r.lokasi||r.kategori||"")}</p>
+     ${key==="anggaran"?`
+      <p>Estimasi: ${rupiah(r.estimasi)} | Realisasi: ${rupiah(r.realisasi)}</p>`:""}
+     <button class="btn btn-danger btn-small"
+     onclick="honeymoonRemove('${id}','${key}','${r.id}')">Hapus</button>
+    </div>
+   `).join("")||'<div class="empty-state">Belum ada data.</div>'}
+  </div>`;
+ }).join("");
+
+ openModal("Detail Honeymoon — "+x.nama,
+ `<div>${html}</div>`,
+ `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`);
+}
+
+function honeymoonAdd(id,key){
+ const x=DB.honeymoon.find(a=>a.id===id);
+ if(!x)return;
+
+ const fields={
+  transportasi:[
+   {name:"nama",label:"Jenis Transportasi"},
+   {name:"penyedia",label:"Penyedia"},
+   {name:"harga",label:"Harga",type:"number"},
+   {name:"asal",label:"Asal"},
+   {name:"tujuan",label:"Tujuan"},
+   {name:"link",label:"Link"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ],
+  akomodasi:[
+   {name:"nama",label:"Nama Penginapan"},
+   {name:"alamat",label:"Alamat"},
+   {name:"harga",label:"Harga Per Malam",type:"number"},
+   {name:"malam",label:"Jumlah Malam",type:"number"},
+   {name:"link",label:"Link"},
+   {name:"catatan",label:"Catatan",type:"textarea",full:true}
+  ],
+  wisata:[
+   {name:"nama",label:"Nama Tempat"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"harga",label:"Harga Tiket",type:"number"},
+   {name:"jam",label:"Jam Operasional"},
+   {name:"link",label:"Link Peta"}
+  ],
+  makanan:[
+   {name:"nama",label:"Nama Restoran"},
+   {name:"jenis",label:"Jenis Makanan"},
+   {name:"alamat",label:"Alamat"},
+   {name:"harga",label:"Estimasi Harga",type:"number"},
+   {name:"link",label:"Link"}
+  ],
+  itinerary:[
+   {name:"hari",label:"Hari"},
+   {name:"tanggal",label:"Tanggal",type:"date"},
+   {name:"waktu",label:"Waktu"},
+   {name:"aktivitas",label:"Aktivitas"},
+   {name:"lokasi",label:"Lokasi"},
+   {name:"biaya",label:"Biaya",type:"number"}
+  ],
+  anggaran:[
+   {name:"nama",label:"Nama Biaya"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:["Transportasi","Akomodasi","Makanan","Wisata","Aktivitas","Belanja","Souvenir","Dana darurat","Lainnya"]},
+   {name:"estimasi",label:"Estimasi",type:"number"},
+   {name:"realisasi",label:"Realisasi",type:"number"}
+  ],
+  packing:[
+   {name:"nama",label:"Nama Barang"},
+   {name:"kategori",label:"Kategori",
+    type:"select",options:["Pakaian","Perlengkapan mandi","Dokumen perjalanan","Obat dan kebutuhan pribadi","Elektronik","Lainnya"]}
+  ]
+ };
+
+ openModal("Tambah "+key,
+ formHTML(fields[key]),
+ `<button class="btn btn-primary" onclick="honeymoonSave('${id}','${key}')">Simpan</button>`
+ );
+}
+
+function honeymoonSave(id,key){
+ const x=DB.honeymoon.find(a=>a.id===id);
+ if(!x)return;
+
+ x[key]=x[key]||[];
+ x[key].push({id:uid(),...getFormData(),done:false});
+
+ saveDB();
+ detailHoneymoon(id);
+}
+
+function honeymoonRemove(id,key,rid){
+ const x=DB.honeymoon.find(a=>a.id===id);
+ if(!x)return;
+
+ confirmDelete(()=>{
+  x[key]=x[key].filter(r=>r.id!==rid);
+  saveDB();
+  detailHoneymoon(id);
+ });
+}
+
+function honeymoonCheck(id,key,rid,value){
+ const x=DB.honeymoon.find(a=>a.id===id);
+ const r=x?.[key]?.find(a=>a.id===rid);
+ if(!r)return;
+
+ r.done=value;
+ saveDB();
+}
+
+/* =====================================================
+ PENGATURAN
+===================================================== */
+
+function renderPengaturan(){
+ const p=DB.pengaturan;
+
+ return `
+ ${pageHeader("Pengaturan","Kelola pilihan kategori yang digunakan seluruh modul.")}
+
+ ${settingList("Kategori Vendor","kategoriVendor",p.kategoriVendor)}
+
+ ${settingList("Kategori Anggaran","kategoriAnggaran",p.kategoriAnggaran)}
+
+ ${settingList("Kategori Catering","kategoriCatering",p.kategoriCatering)}
+
+ ${settingList("Kategori Playlist","kategoriPlaylist",p.kategoriPlaylist)}
+
+ ${settingList("Kategori Moodboard","kategoriMoodboard",p.kategoriMoodboard)}
+
+ <div class="card">
+ <div class="action-row" style="justify-content:space-between">
+  <h3 class="card-title">Kategori & Subkategori Seserahan</h3>
+  <button class="btn btn-primary btn-small"
+  onclick="addSeserahanCategory()">+ Tambah Kategori</button>
+ </div>
+
+ ${p.kategoriSeserahan.map((c,i)=>`
+  <div class="vendor-component">
+   <b>${escapeHTML(c.nama)}</b>
+   <p>Subkategori: ${c.sub.map(escapeHTML).join(", ")}</p>
+   <button class="btn btn-secondary btn-small"
+   onclick="addSubcategory(${i})">Tambah Subkategori</button>
+   <button class="btn btn-danger btn-small"
+   onclick="deleteSeserahanCategory(${i})">Hapus</button>
+  </div>
+ `).join("")}
+ </div>
+ `;
+}
+
+function settingList(title,key,values){
+ return `
+ <div class="card">
+ <div class="action-row" style="justify-content:space-between">
+  <h3 class="card-title">${title}</h3>
+  <button class="btn btn-primary btn-small"
+  onclick="addSetting('${key}')">+ Tambah</button>
+ </div>
+
+ ${values.map((v,i)=>`
+  <div class="action-row" style="justify-content:space-between;padding:9px;border-bottom:1px solid var(--border)">
+   <span>${escapeHTML(v)}</span>
+   <button class="btn btn-danger btn-small"
+   onclick="deleteSetting('${key}',${i})">Hapus</button>
+  </div>
+ `).join("")}
+ </div>`;
+}
+
+function addSetting(key){
+ const value=prompt("Masukkan nama kategori:");
+ if(!value)return;
+
+ if(DB.pengaturan[key].includes(value)){
+  alert("Kategori sudah tersedia.");
+  return;
+ }
+
+ DB.pengaturan[key].push(value);
+
+ if(key==="kategoriVendor"){
+  DB.pengaturan.kategoriVendor.forEach(cat=>{
+   if(!DB.panduan[cat]){
+    DB.panduan[cat]={
+     items:GUIDE_DEFAULTS[cat]||[
+      "Portofolio","Pengalaman","Fasilitas",
+      "Harga","Durasi","Ketentuan","Biaya Tambahan"
+     ]
+    };
+   }
+  });
+ }
+
+ saveDB();
+ renderPage();
+}
+
+function deleteSetting(key,i){
+ confirmDelete(()=>{
+  DB.pengaturan[key].splice(i,1);
+  saveDB();
+  renderPage();
+ });
+}
+
+function addSeserahanCategory(){
+ const nama=prompt("Nama kategori seserahan:");
+ if(!nama)return;
+
+ DB.pengaturan.kategoriSeserahan.push({
+  nama,
+  sub:[]
+ });
+
+ saveDB();
+ renderPage();
+}
+
+function addSubcategory(i){
+ const nama=prompt("Nama subkategori:");
+ if(!nama)return;
+
+ const category=DB.pengaturan.kategoriSeserahan[i];
+
+ if(category.sub.includes(nama))return alert("Subkategori sudah ada.");
+
+ category.sub.push(nama);
+
+ saveDB();
+ renderPage();
+}
+
+function deleteSeserahanCategory(i){
+ confirmDelete(()=>{
+  DB.pengaturan.kategoriSeserahan.splice(i,1);
+  saveDB();
+  renderPage();
+ });
+}
+
+/* =====================================================
+ BACKUP & PEMULIHAN DATA
+===================================================== */
+
+function renderBackup(){
+ return `
+ ${pageHeader("Backup & Pemulihan Data","Simpan dan pulihkan seluruh database pernikahan.")}
+
+ <div class="card">
+ <h3 class="card-title">Ekspor Data</h3>
+ <p class="text-muted">Unduh seluruh data website dalam format JSON.</p>
+ <button class="btn btn-primary" onclick="exportData()">Ekspor JSON</button>
+ </div>
+
+ <div class="card">
+ <h3 class="card-title">Impor Data</h3>
+ <p class="text-muted">Pulihkan data dari file JSON yang pernah diekspor.</p>
+ <input type="file" id="importFile" accept=".json">
+ <button class="btn btn-primary mt-15" onclick="importData()">Pulihkan Data</button>
+ </div>
+
+ <div class="card">
+ <h3 class="card-title">Informasi Penyimpanan</h3>
+ <p>Database: Local Storage</p>
+ <p>Nama penyimpanan: ${DB_KEY}</p>
+ <p>Jumlah vendor: ${DB.vendor.length}</p>
+ <p>Jumlah tamu: ${DB.tamu.length}</p>
+ <p>Jumlah anggaran: ${DB.anggaran.length}</p>
+ <p>Terakhir dibuka: ${new Date().toLocaleString("id-ID")}</p>
+ <button class="btn btn-secondary"
+ onclick="saveDB();alert('Database berhasil disimpan.')">
+ Simpan Sekarang
+ </button>
+ </div>
+ `;
+}
+
+function exportData(){
+ const blob=new Blob(
+  [JSON.stringify(DB,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download="THE_BEGINNING_OF_US_BACKUP_"+new Date().toISOString().slice(0,10)+".json";
+ a.click();
+
+ URL.revokeObjectURL(url);
+}
+
+function importData(){
+ const file=document.getElementById("importFile").files[0];
+ if(!file)return alert("Pilih file JSON terlebih dahulu.");
+
+ const reader=new FileReader();
+
+ reader.onload=e=>{
+  try{
+   const incoming=JSON.parse(e.target.result);
+
+   if(!incoming||typeof incoming!=="object"||!incoming.pengaturan){
+    throw new Error("Format database tidak valid.");
+   }
+
+   if(!confirm("Data yang sekarang tersimpan akan diganti. Lanjutkan pemulihan?"))return;
+
+   DB={
+    ...clone(DEFAULT_DB),
+    ...incoming,
+    pengaturan:{
+     ...clone(DEFAULT_DB.pengaturan),
+     ...incoming.pengaturan
+    }
+   };
+
+   saveDB();
+   alert("Data berhasil dipulihkan.");
+   navigate("dashboard");
+
+  }catch(err){
+   alert("Gagal memulihkan data: "+err.message);
+  }
+ };
+
+ reader.readAsText(file);
+}
+
+/* =====================================================
+ MANAJEMEN RENDER HALAMAN
+===================================================== */
+
+function renderPage(){
+
+ const target=document.getElementById("mainContent");
+
+ const special={
+  dashboard:renderDashboard,
+  detail:renderDetail,
+  acara:renderAcara,
+  tamu:renderTamu,
+  undangan:renderUndangan,
+  vendor:renderVendor,
+  panduan:renderPanduan,
+  bandingvendor:renderBandingVendor,
+  pilihanvendor:renderPilihanVendor,
+  databasebarang:renderDatabaseBarang,
+  bandingbarang:renderBandingBarang,
+  pilihanbarang:renderPilihanBarang,
+  honeymoon:renderHoneymoon,
+  anggaran:()=>renderGenericModule("anggaran"),
+  pembayaran:()=>renderGenericModule("pembayaran"),
+  dana:()=>renderGenericModule("dana"),
+  kebutuhan:()=>renderGenericModule("kebutuhan"),
+  menu:()=>renderGenericModule("menu"),
+  menuacara:()=>renderGenericModule("menuacara"),
+  nasiberkat:()=>renderGenericModule("nasiberkat"),
+  belanja:()=>renderGenericModule("belanja"),
+  resep:()=>renderGenericModule("resep"),
+  perlengkapan:()=>renderGenericModule("perlengkapan"),
+  timeline:()=>renderGenericModule("timeline"),
+  kalender:()=>renderGenericModule("kalender"),
+  pranikah:()=>renderGenericModule("pranikah"),
+  checklist:()=>renderGenericModule("checklist"),
+  dokumen:()=>renderGenericModule("dokumen"),
+  keluarga:()=>renderGenericModule("keluarga"),
+  souvenir:()=>renderGenericModule("souvenir"),
+  moodboard:()=>renderGenericModule("moodboard"),
+  layout:()=>renderGenericModule("layout"),
+  playlist:()=>renderGenericModule("playlist"),
+  rundown:()=>renderGenericModule("rundown"),
+  panitia:()=>renderGenericModule("panitia"),
+  koordinasi:()=>renderGenericModule("koordinasi"),
+  checklisthari:()=>renderGenericModule("checklisthari"),
+  cadangan:()=>renderGenericModule("cadangan"),
+  dokumentasi:()=>renderGenericModule("dokumentasi"),
+  evaluasi:()=>renderGenericModule("evaluasi"),
+  arsip:()=>renderGenericModule("arsip"),
+  catatan:()=>renderGenericModule("catatan"),
+  kontak:()=>renderGenericModule("kontak"),
+  pengaturan:renderPengaturan,
+  backup:renderBackup,
+  laporan:renderLaporan
+ };
+
+ const renderer=special[currentPage];
+
+ if(renderer){
+  target.innerHTML=renderer();
+ }else{
+  target.innerHTML=`
+   <div class="card empty-state">
+    Halaman tidak ditemukan.
+   </div>
+  `;
+ }
+}
+
+/* =====================================================
+ INISIALISASI
+===================================================== */
+
+function initializeWeddingPlanner(){
+
+ if(!DB.pengaturan.kategoriVendor){
+  DB.pengaturan.kategoriVendor=[];
+ }
+
+ DB.pengaturan.kategoriVendor.forEach(cat=>{
+  if(!DB.panduan[cat]){
+   DB.panduan[cat]={
+    items:GUIDE_DEFAULTS[cat]||[
+     "Portofolio","Pengalaman","Fasilitas",
+     "Harga","Durasi","Ketentuan","Biaya Tambahan"
+    ]
+   };
+  }
+ });
+
+ saveDB();
+
+ navigate("dashboard");
+}
+
+initializeWeddingPlanner();
+
+</script>
+
+</body>
+</html>
