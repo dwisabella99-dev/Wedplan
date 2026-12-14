@@ -6,6 +6,36 @@
   const SUPABASE_URL = "https://ikhgqjxvgkmqupthqjgl.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_KztRDPmQbwoSjsotR7uMiw_bMo-3dVu";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const WEDPLAN_CLOUD_ID = "wedplan-utama";
+
+async function simpanOnline() {
+  if (typeof DB === "undefined" || typeof sb === "undefined") return;
+  const nama = typeof DB_KEY !== "undefined" ? DB_KEY : "Wedplan";
+  await sb
+    .from("wedding_planners")
+    .upsert({
+      id: WEDPLAN_CLOUD_ID,
+      name: nama,
+      data: DB,
+      updated_at: new Date().toISOString()
+    });
+}
+
+async function muatOnline() {
+  if (typeof DB === "undefined" || typeof sb === "undefined") return;
+  const { data } = await sb
+    .from("wedding_planners")
+    .select("data")
+    .eq("id", WEDPLAN_CLOUD_ID)
+    .maybeSingle();
+
+  if (data && data.data) {
+    Object.assign(DB, data.data);
+    if (typeof localStorage !== "undefined" && typeof DB_KEY !== "undefined") {
+      localStorage.setItem(DB_KEY, JSON.stringify(DB));
+    }
+  }
+}
 <script>
   // 1. Bagian sb (sudah ada dari langkah sebelumnya)
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
